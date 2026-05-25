@@ -1,0 +1,98 @@
+{
+  "project_info": {
+    "project_number": "121326874232",
+    "project_id": "eventflow-80859",
+    "storage_bucket": "eventflow-80859.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:121326874232:android:f3fe8cc8e53e48f5ff878d",
+        "android_client_info": {
+          "package_name": "com.example.evntflow"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "121326874232-4opvehd3jkda5l369lr5e2ec5349plbt.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.evntflow",
+            "certificate_hash": "31a7b777af3b9bde7a657219e9923bd93fabca7d"
+          }
+        },
+        {
+          "client_id": "121326874232-rm7uchdk7726bvg4mmfq0mqkacfivbs1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDDXN8Wo5EmqA6qrMgqkZ_LrctPcfN_CSE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "121326874232-rm7uchdk7726bvg4mmfq0mqkacfivbs1.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "121326874232-4gb7v97dt59lhk2ak4dnljos7s9vcvd0.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.evntflow"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:121326874232:android:ec81ec76a2830e47ff878d",
+        "android_client_info": {
+          "package_name": "com.example.evntflow"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "121326874232-vh0k5qcasvjsmbigk12e4vi6478lfffs.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.evntflow",
+            "certificate_hash": "31a7b777af3b9bde7a657219e9923bd93fabca7d"
+          }
+        },
+        {
+          "client_id": "121326874232-rm7uchdk7726bvg4mmfq0mqkacfivbs1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDDXN8Wo5EmqA6qrMgqkZ_LrctPcfN_CSE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "121326874232-rm7uchdk7726bvg4mmfq0mqkacfivbs1.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "121326874232-4gb7v97dt59lhk2ak4dnljos7s9vcvd0.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.evntflow"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

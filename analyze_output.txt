@@ -1,0 +1,417 @@
+﻿ERROR|COMPILE_TIME_ERROR|URI_DOES_NOT_EXIST|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\change_password_view.dart|2|8|42|Target of URI doesn't exist: 'package:eventflow/utils/theme_utils.dart'.
+ERROR|COMPILE_TIME_ERROR|URI_DOES_NOT_EXIST|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\change_password_view.dart|3|8|47|Target of URI doesn't exist: 'package:eventflow/utils/app_translations.dart'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\change_password_view.dart|57|31|44|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\change_password_view.dart|57|64|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\change_password_view.dart|79|49|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\change_password_view.dart|95|32|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\change_password_view.dart|97|34|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\change_password_view.dart|103|39|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\change_password_view.dart|119|82|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\change_password_view.dart|197|66|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\change_password_view.dart|197|74|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\change_password_view.dart|198|50|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\change_password_view.dart|202|46|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\change_password_view.dart|253|28|13|The getter 'subtitleColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|URI_DOES_NOT_EXIST|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\edit_profile_view.dart|2|8|42|Target of URI doesn't exist: 'package:eventflow/utils/theme_utils.dart'.
+ERROR|COMPILE_TIME_ERROR|URI_DOES_NOT_EXIST|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\edit_profile_view.dart|3|8|47|Target of URI doesn't exist: 'package:eventflow/utils/app_translations.dart'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\edit_profile_view.dart|63|65|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\edit_profile_view.dart|79|32|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\edit_profile_view.dart|81|34|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\edit_profile_view.dart|87|36|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\edit_profile_view.dart|148|66|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\edit_profile_view.dart|148|74|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\edit_profile_view.dart|149|47|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\edit_profile_view.dart|153|46|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|URI_DOES_NOT_EXIST|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|3|8|42|Target of URI doesn't exist: 'package:eventflow/utils/theme_utils.dart'.
+ERROR|COMPILE_TIME_ERROR|URI_DOES_NOT_EXIST|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|4|8|47|Target of URI doesn't exist: 'package:eventflow/utils/app_translations.dart'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|68|32|7|The getter 'bgColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|106|44|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|111|36|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|111|44|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|117|46|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|119|44|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|125|62|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|127|44|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|138|44|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|142|73|10|The getter 'isDarkMode' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|152|44|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|199|47|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|224|54|13|The getter 'subtitleColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|267|66|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|318|52|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|318|60|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|326|50|20|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|326|59|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|328|56|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|328|64|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|336|62|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|355|49|30|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|355|68|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|385|62|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|396|58|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|405|53|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|441|53|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|URI_DOES_NOT_EXIST|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|2|8|42|Target of URI doesn't exist: 'package:eventflow/utils/theme_utils.dart'.
+ERROR|COMPILE_TIME_ERROR|URI_DOES_NOT_EXIST|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|3|8|47|Target of URI doesn't exist: 'package:eventflow/utils/app_translations.dart'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|68|62|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|97|44|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|102|51|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|134|64|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|160|32|7|The getter 'bgColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|195|48|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|199|75|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|199|83|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|205|45|21|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|205|55|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|207|44|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|207|52|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|228|48|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|245|50|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|260|42|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|271|42|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|289|48|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|309|38|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|313|67|10|The getter 'isDarkMode' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|378|50|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|388|50|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|398|61|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|398|69|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|399|46|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|401|42|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|URI_DOES_NOT_EXIST|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|2|8|42|Target of URI doesn't exist: 'package:eventflow/utils/theme_utils.dart'.
+ERROR|COMPILE_TIME_ERROR|URI_DOES_NOT_EXIST|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|3|8|47|Target of URI doesn't exist: 'package:eventflow/utils/app_translations.dart'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|85|44|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|91|36|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|91|44|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|98|50|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|100|44|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|113|30|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|113|38|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|125|44|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|127|40|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|137|99|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|175|40|13|The getter 'subtitleColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|183|43|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|253|40|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|253|48|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|260|38|28|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|260|55|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|262|44|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|262|52|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|270|50|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|283|56|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|297|46|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|340|43|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|401|57|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|401|65|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|420|38|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|URI_DOES_NOT_EXIST|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|3|8|42|Target of URI doesn't exist: 'package:eventflow/utils/theme_utils.dart'.
+ERROR|COMPILE_TIME_ERROR|URI_DOES_NOT_EXIST|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|4|8|47|Target of URI doesn't exist: 'package:eventflow/utils/app_translations.dart'.
+ERROR|COMPILE_TIME_ERROR|URI_DOES_NOT_EXIST|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|8|8|29|Target of URI doesn't exist: '../../../refactor_deep.dart'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|78|63|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|126|25|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|163|40|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|167|42|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|178|34|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|224|34|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|238|40|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|269|34|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|284|38|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|300|39|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|345|36|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|356|36|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|372|38|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|387|40|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|433|46|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|448|52|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|488|32|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|488|40|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|492|51|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|492|59|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|498|34|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|524|29|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|541|43|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|551|43|9|The getter 'textColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|551|63|13|The getter 'subtitleColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|579|43|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|URI_DOES_NOT_EXIST|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|2|8|42|Target of URI doesn't exist: 'package:eventflow/utils/theme_utils.dart'.
+ERROR|COMPILE_TIME_ERROR|URI_DOES_NOT_EXIST|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|3|8|47|Target of URI doesn't exist: 'package:eventflow/utils/app_translations.dart'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|41|36|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|64|45|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|64|53|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|74|68|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|173|34|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|175|30|11|The getter 'cardColor70' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|185|30|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|194|30|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|209|33|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|211|36|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|226|36|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|231|43|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|233|42|11|The getter 'cardColor70' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|242|42|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|256|36|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|261|35|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|263|42|11|The getter 'cardColor70' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|272|42|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|287|35|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|289|34|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|294|58|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|296|34|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|348|47|9|The getter 'textColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|348|67|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|352|71|10|The getter 'isDarkMode' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|358|49|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|358|69|13|The getter 'subtitleColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|434|27|13|The getter 'subtitleColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|445|24|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|449|53|10|The getter 'isDarkMode' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|URI_DOES_NOT_EXIST|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|18|8|42|Target of URI doesn't exist: 'package:eventflow/utils/theme_utils.dart'.
+ERROR|COMPILE_TIME_ERROR|URI_DOES_NOT_EXIST|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|19|8|47|Target of URI doesn't exist: 'package:eventflow/utils/app_translations.dart'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|37|32|7|The getter 'bgColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|151|52|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|295|47|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|299|48|9|The getter 'textColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|319|42|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|326|43|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|333|42|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|340|41|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|347|44|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|354|41|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|361|45|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|368|44|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|394|46|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|398|52|9|The getter 'textColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|411|44|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|415|73|10|The getter 'isDarkMode' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|429|68|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|430|71|13|The getter 'subtitleColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|450|60|10|The getter 'isDarkMode' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|480|66|10|The getter 'isDarkMode' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|485|62|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|516|24|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|520|53|10|The getter 'isDarkMode' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|531|32|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|535|30|9|The getter 'textColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|540|90|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|542|45|13|The getter 'subtitleColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|554|30|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|572|24|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|576|53|10|The getter 'isDarkMode' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|589|30|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|606|38|9|The getter 'textColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|633|44|10|The getter 'isDarkMode' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|682|28|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|703|27|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|740|26|9|The getter 'cardColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|744|55|10|The getter 'isDarkMode' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|759|36|10|The getter 'isDarkMode' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|770|32|9|The getter 'textColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|777|31|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|779|32|13|The getter 'subtitleColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|799|30|10|The getter 'isDarkMode' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|810|30|9|The getter 'iconColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|832|40|10|The getter 'isDarkMode' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|832|115|10|The getter 'isDarkMode' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|854|34|9|The getter 'textColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|862|49|13|The getter 'subtitleColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|870|28|10|The getter 'isDarkMode' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|876|30|13|The getter 'subtitleColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|888|32|7|The getter 'bgColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|896|24|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|900|34|9|The getter 'textColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|911|30|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|920|31|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|929|30|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|938|29|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|947|32|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|956|29|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_METHOD|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|965|32|2|The method 'tr' isn't defined for the type 'String'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|966|29|9|The getter 'iconColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|UNDEFINED_GETTER|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|996|26|9|The getter 'iconColor' isn't defined for the type 'BuildContext'.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\create_event_view.dart|54|26|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\create_event_view.dart|72|28|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|CONST_EVAL_METHOD_INVOCATION|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\create_event_view.dart|132|29|41|Methods can't be invoked in constant expressions.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\create_event_view.dart|236|32|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|CONST_EVAL_METHOD_INVOCATION|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\create_event_view.dart|363|37|34|Methods can't be invoked in constant expressions.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\create_event_view.dart|457|40|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|CONST_EVAL_METHOD_INVOCATION|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\create_event_view.dart|463|37|26|Methods can't be invoked in constant expressions.
+ERROR|COMPILE_TIME_ERROR|CONST_EVAL_METHOD_INVOCATION|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\add_guest_view.dart|231|31|22|Methods can't be invoked in constant expressions.
+ERROR|COMPILE_TIME_ERROR|CONST_EVAL_METHOD_INVOCATION|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\add_guest_view.dart|240|31|33|Methods can't be invoked in constant expressions.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\add_guest_view.dart|300|32|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\add_guest_view.dart|304|51|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\guest_list_view.dart|57|47|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|CONST_EVAL_METHOD_INVOCATION|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\guest_list_view.dart|231|29|23|Methods can't be invoked in constant expressions.
+ERROR|COMPILE_TIME_ERROR|CONST_EVAL_METHOD_INVOCATION|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\guest_list_view.dart|254|25|19|Methods can't be invoked in constant expressions.
+ERROR|COMPILE_TIME_ERROR|CONST_EVAL_METHOD_INVOCATION|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\guest_list_view.dart|263|25|18|Methods can't be invoked in constant expressions.
+ERROR|COMPILE_TIME_ERROR|CONST_EVAL_METHOD_INVOCATION|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\guest_list_view.dart|649|13|15|Methods can't be invoked in constant expressions.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\guest_list_view.dart|666|47|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|INVALID_CONSTANT|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\guest_list_view.dart|676|47|7|Invalid constant value.
+ERROR|COMPILE_TIME_ERROR|CONST_EVAL_METHOD_INVOCATION|D:\\FlutterProjects\\eventflow\\lib\\views\\invitations\\invitation_screen.dart|17|21|43|Methods can't be invoked in constant expressions.
+WARNING|STATIC_WARNING|UNUSED_LOCAL_VARIABLE|D:\\FlutterProjects\\eventflow\\lib\\ utils\\refactor_deep.dart|9|7|12|The value of the local variable 'totalChanged' isn't used.
+WARNING|STATIC_WARNING|UNUSED_LOCAL_VARIABLE|D:\\FlutterProjects\\eventflow\\lib\\ utils\\refactor_deep.dart|33|13|7|The value of the local variable 'isConst' isn't used.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\navigation\\bottom_nav.dart|2|8|43|Unused import: 'package:eventflow/ utils/theme_utils.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|15|8|39|Unused import: '../invitations/invitation_screen.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\create_event_view.dart|4|8|40|Unused import: 'package:eventflow/ utils/refactor.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\create_event_view.dart|5|8|45|Unused import: 'package:eventflow/ utils/refactor_deep.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\create_event_view.dart|6|8|41|Unused import: 'package:eventflow/ utils/fix_const.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\create_event_view.dart|7|8|45|Unused import: 'package:eventflow/ utils/restore_lines.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\map_picker_view.dart|4|8|40|Unused import: 'package:eventflow/ utils/refactor.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\map_picker_view.dart|5|8|45|Unused import: 'package:eventflow/ utils/refactor_deep.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\map_picker_view.dart|6|8|41|Unused import: 'package:eventflow/ utils/fix_const.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\map_picker_view.dart|7|8|45|Unused import: 'package:eventflow/ utils/restore_lines.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\add_guest_view.dart|4|8|40|Unused import: 'package:eventflow/ utils/refactor.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\add_guest_view.dart|5|8|45|Unused import: 'package:eventflow/ utils/refactor_deep.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\add_guest_view.dart|6|8|41|Unused import: 'package:eventflow/ utils/fix_const.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\add_guest_view.dart|7|8|45|Unused import: 'package:eventflow/ utils/restore_lines.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\guest_list_view.dart|4|8|40|Unused import: 'package:eventflow/ utils/refactor.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\guest_list_view.dart|5|8|45|Unused import: 'package:eventflow/ utils/refactor_deep.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\guest_list_view.dart|6|8|41|Unused import: 'package:eventflow/ utils/fix_const.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\guest_list_view.dart|7|8|45|Unused import: 'package:eventflow/ utils/restore_lines.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\invitations\\invitation_screen.dart|2|8|43|Unused import: 'package:eventflow/ utils/theme_utils.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\invitations\\invitation_screen.dart|4|8|40|Unused import: 'package:eventflow/ utils/refactor.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\invitations\\invitation_screen.dart|5|8|45|Unused import: 'package:eventflow/ utils/refactor_deep.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\invitations\\invitation_screen.dart|6|8|41|Unused import: 'package:eventflow/ utils/fix_const.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\invitations\\invitation_screen.dart|7|8|45|Unused import: 'package:eventflow/ utils/restore_lines.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\splash_screen.dart|2|8|43|Unused import: 'package:eventflow/ utils/theme_utils.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\splash_screen.dart|3|8|48|Unused import: 'package:eventflow/ utils/app_translations.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\splash_screen.dart|4|8|40|Unused import: 'package:eventflow/ utils/refactor.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\splash_screen.dart|5|8|45|Unused import: 'package:eventflow/ utils/refactor_deep.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\splash_screen.dart|6|8|41|Unused import: 'package:eventflow/ utils/fix_const.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\splash_screen.dart|7|8|45|Unused import: 'package:eventflow/ utils/restore_lines.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\tasks\\add_task_view.dart|4|8|40|Unused import: 'package:eventflow/ utils/refactor.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\tasks\\add_task_view.dart|5|8|45|Unused import: 'package:eventflow/ utils/refactor_deep.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\tasks\\add_task_view.dart|6|8|41|Unused import: 'package:eventflow/ utils/fix_const.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\tasks\\add_task_view.dart|7|8|45|Unused import: 'package:eventflow/ utils/restore_lines.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\tasks\\task_screen.dart|4|8|40|Unused import: 'package:eventflow/ utils/refactor.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\tasks\\task_screen.dart|5|8|45|Unused import: 'package:eventflow/ utils/refactor_deep.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\tasks\\task_screen.dart|6|8|41|Unused import: 'package:eventflow/ utils/fix_const.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\tasks\\task_screen.dart|7|8|45|Unused import: 'package:eventflow/ utils/restore_lines.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\tasks\\task_screen.dart|12|8|34|Unused import: '../dashboard/dashboard_view.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\tasks\\task_screen.dart|13|8|34|Unused import: '../events/event_detail_view.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\tasks\\task_screen.dart|14|8|27|Unused import: '../auth/profile_view.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\add_timeline_item_view.dart|4|8|40|Unused import: 'package:eventflow/ utils/refactor.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\add_timeline_item_view.dart|5|8|45|Unused import: 'package:eventflow/ utils/refactor_deep.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\add_timeline_item_view.dart|6|8|41|Unused import: 'package:eventflow/ utils/fix_const.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\add_timeline_item_view.dart|7|8|45|Unused import: 'package:eventflow/ utils/restore_lines.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\map_picker_screen.dart|4|8|40|Unused import: 'package:eventflow/ utils/refactor.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\map_picker_screen.dart|5|8|45|Unused import: 'package:eventflow/ utils/refactor_deep.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\map_picker_screen.dart|6|8|41|Unused import: 'package:eventflow/ utils/fix_const.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\map_picker_screen.dart|7|8|45|Unused import: 'package:eventflow/ utils/restore_lines.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\timeline_screen.dart|4|8|40|Unused import: 'package:eventflow/ utils/refactor.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\timeline_screen.dart|5|8|45|Unused import: 'package:eventflow/ utils/refactor_deep.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\timeline_screen.dart|6|8|41|Unused import: 'package:eventflow/ utils/fix_const.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\timeline_screen.dart|7|8|45|Unused import: 'package:eventflow/ utils/restore_lines.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\vendors\\add_vendor_view.dart|4|8|40|Unused import: 'package:eventflow/ utils/refactor.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\vendors\\add_vendor_view.dart|5|8|45|Unused import: 'package:eventflow/ utils/refactor_deep.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\vendors\\add_vendor_view.dart|6|8|41|Unused import: 'package:eventflow/ utils/fix_const.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\vendors\\add_vendor_view.dart|7|8|45|Unused import: 'package:eventflow/ utils/restore_lines.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\vendors\\vendor_screen.dart|4|8|40|Unused import: 'package:eventflow/ utils/refactor.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\vendors\\vendor_screen.dart|5|8|45|Unused import: 'package:eventflow/ utils/refactor_deep.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\vendors\\vendor_screen.dart|6|8|41|Unused import: 'package:eventflow/ utils/fix_const.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\vendors\\vendor_screen.dart|7|8|45|Unused import: 'package:eventflow/ utils/restore_lines.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\venue\\venue_screen.dart|2|8|43|Unused import: 'package:eventflow/ utils/theme_utils.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\venue\\venue_screen.dart|4|8|40|Unused import: 'package:eventflow/ utils/refactor.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\venue\\venue_screen.dart|5|8|45|Unused import: 'package:eventflow/ utils/refactor_deep.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\venue\\venue_screen.dart|6|8|41|Unused import: 'package:eventflow/ utils/fix_const.dart'.
+WARNING|STATIC_WARNING|UNUSED_IMPORT|D:\\FlutterProjects\\eventflow\\lib\\views\\venue\\venue_screen.dart|7|8|45|Unused import: 'package:eventflow/ utils/restore_lines.dart'.
+INFO|LINT|AVOID_PRINT|D:\\FlutterProjects\\eventflow\\fix_const_auto.dart|42|7|5|Don't invoke 'print' in production code.
+INFO|LINT|AVOID_PRINT|D:\\FlutterProjects\\eventflow\\fix_imports.dart|29|7|5|Don't invoke 'print' in production code.
+INFO|LINT|AVOID_PRINT|D:\\FlutterProjects\\eventflow\\lib\\ utils\\fix_const.dart|24|7|5|Don't invoke 'print' in production code.
+INFO|LINT|AVOID_PRINT|D:\\FlutterProjects\\eventflow\\lib\\ utils\\refactor.dart|91|7|5|Don't invoke 'print' in production code.
+INFO|LINT|AVOID_PRINT|D:\\FlutterProjects\\eventflow\\lib\\ utils\\refactor_deep.dart|104|7|5|Don't invoke 'print' in production code.
+INFO|LINT|AVOID_PRINT|D:\\FlutterProjects\\eventflow\\lib\\ utils\\refactor_deep.dart|108|3|5|Don't invoke 'print' in production code.
+INFO|LINT|AVOID_PRINT|D:\\FlutterProjects\\eventflow\\lib\\ utils\\restore_lines.dart|21|7|5|Don't invoke 'print' in production code.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\navigation\\bottom_nav.dart|16|46|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\navigation\\bottom_nav.dart|20|33|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|142|53|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\login_screen.dart|296|41|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\profile_view.dart|313|47|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\auth\\signup_screen.dart|231|58|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|LINT|CURLY_BRACES_IN_FLOW_CONTROL_STRUCTURES|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|53|9|24|Statements in an if should be enclosed in a block.
+INFO|LINT|CURLY_BRACES_IN_FLOW_CONTROL_STRUCTURES|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|55|9|21|Statements in an if should be enclosed in a block.
+INFO|LINT|CURLY_BRACES_IN_FLOW_CONTROL_STRUCTURES|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|57|9|26|Statements in an if should be enclosed in a block.
+INFO|LINT|CURLY_BRACES_IN_FLOW_CONTROL_STRUCTURES|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|59|9|20|Statements in an if should be enclosed in a block.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|154|44|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|LINT|CURLY_BRACES_IN_FLOW_CONTROL_STRUCTURES|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|207|35|18|Statements in an if should be enclosed in a block.
+INFO|LINT|CURLY_BRACES_IN_FLOW_CONTROL_STRUCTURES|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|210|35|17|Statements in an if should be enclosed in a block.
+INFO|LINT|CURLY_BRACES_IN_FLOW_CONTROL_STRUCTURES|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|258|23|38|Statements in an if should be enclosed in a block.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\add_budget_item_view.dart|532|56|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|LINT|UNNECESSARY_TO_LIST_IN_SPREADS|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|141|20|6|Unnecessary use of 'toList' in a spread.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|165|44|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|319|41|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|352|51|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\budget\\budget_screen.dart|449|33|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|85|57|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|97|57|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|135|53|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|188|55|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|209|55|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|415|53|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|520|33|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|528|75|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|576|33|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|661|46|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|675|41|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|705|37|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|714|37|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|744|35|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|799|53|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\dashboard\\dashboard_view.dart|986|28|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|LINT|DEPEND_ON_REFERENCED_PACKAGES|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\create_event_view.dart|8|8|24|The imported package 'intl' isn't a dependency of the importing package.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\create_event_view.dart|187|53|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\create_event_view.dart|350|57|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\create_event_view.dart|440|60|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\create_event_view.dart|522|37|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\create_event_view.dart|564|33|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\events\\create_event_view.dart|590|41|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\add_guest_view.dart|206|45|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\add_guest_view.dart|256|25|11|'activeColor' is deprecated and shouldn't be used. Use activeThumbColor instead. This feature was deprecated after v3.31.0-2.0.pre.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\add_guest_view.dart|344|33|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\add_guest_view.dart|389|52|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\add_guest_view.dart|437|31|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\add_guest_view.dart|448|41|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\guest_list_view.dart|42|46|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\guest_list_view.dart|316|35|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\guest_list_view.dart|401|50|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\guests\\guest_list_view.dart|440|33|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\settings\\settings_view.dart|130|63|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\settings\\settings_view.dart|140|63|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\settings\\settings_view.dart|150|63|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\settings\\settings_view.dart|164|63|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\settings\\settings_view.dart|175|63|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\settings\\settings_view.dart|186|63|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\settings\\settings_view.dart|200|63|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\settings\\settings_view.dart|228|33|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\settings\\settings_view.dart|322|9|11|'activeColor' is deprecated and shouldn't be used. Use activeThumbColor instead. This feature was deprecated after v3.31.0-2.0.pre.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\settings\\settings_view.dart|323|51|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\settings\\settings_view.dart|409|33|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\splash_screen.dart|65|47|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\splash_screen.dart|90|41|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\tasks\\add_task_view.dart|183|29|5|'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\tasks\\add_task_view.dart|214|29|5|'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre.
+INFO|LINT|UNNECESSARY_TO_LIST_IN_SPREADS|D:\\FlutterProjects\\eventflow\\lib\\views\\tasks\\task_screen.dart|88|30|6|Unnecessary use of 'toList' in a spread.
+INFO|LINT|UNNECESSARY_TO_LIST_IN_SPREADS|D:\\FlutterProjects\\eventflow\\lib\\views\\tasks\\task_screen.dart|99|30|6|Unnecessary use of 'toList' in a spread.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\tasks\\task_screen.dart|325|35|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\tasks\\task_screen.dart|422|33|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\tasks\\task_screen.dart|594|32|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\add_timeline_item_view.dart|253|29|5|'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\add_timeline_item_view.dart|283|19|5|'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\add_timeline_item_view.dart|331|19|11|'activeColor' is deprecated and shouldn't be used. Use activeThumbColor instead. This feature was deprecated after v3.31.0-2.0.pre.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\timeline_screen.dart|181|41|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\timeline_screen.dart|221|37|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\timeline_screen.dart|376|28|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\timeline_screen.dart|389|42|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\timeline_screen.dart|427|53|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\timeline_screen.dart|432|46|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\timeline_screen.dart|449|33|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\timeline\\timeline_screen.dart|614|33|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|LINT|CURLY_BRACES_IN_FLOW_CONTROL_STRUCTURES|D:\\FlutterProjects\\eventflow\\lib\\views\\vendors\\add_vendor_view.dart|53|9|23|Statements in an if should be enclosed in a block.
+INFO|LINT|CURLY_BRACES_IN_FLOW_CONTROL_STRUCTURES|D:\\FlutterProjects\\eventflow\\lib\\views\\vendors\\add_vendor_view.dart|55|9|19|Statements in an if should be enclosed in a block.
+INFO|LINT|CURLY_BRACES_IN_FLOW_CONTROL_STRUCTURES|D:\\FlutterProjects\\eventflow\\lib\\views\\vendors\\add_vendor_view.dart|57|9|23|Statements in an if should be enclosed in a block.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\vendors\\add_vendor_view.dart|166|45|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|LINT|CURLY_BRACES_IN_FLOW_CONTROL_STRUCTURES|D:\\FlutterProjects\\eventflow\\lib\\views\\vendors\\add_vendor_view.dart|195|29|34|Statements in an if should be enclosed in a block.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\vendors\\add_vendor_view.dart|240|45|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\vendors\\add_vendor_view.dart|292|45|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\vendors\\vendor_screen.dart|232|56|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
+INFO|HINT|DEPRECATED_MEMBER_USE|D:\\FlutterProjects\\eventflow\\lib\\views\\vendors\\vendor_screen.dart|328|32|11|'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss.
