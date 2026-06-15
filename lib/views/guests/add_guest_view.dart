@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:eventflow/ utils/theme_utils.dart';
 import 'package:eventflow/ utils/app_translations.dart';
+import 'package:eventflow/ utils/app_colors.dart';
 import 'package:eventflow/ utils/refactor.dart';
 import 'package:eventflow/ utils/refactor_deep.dart';
 import 'package:eventflow/ utils/fix_const.dart';
 import 'package:eventflow/ utils/restore_lines.dart';
 import '../../models/guest_model.dart';
 import '../../services/firestore_service.dart';
+import '../../ utils/create_form_feedback.dart';
+import '../../ utils/create_form_save.dart';
 
 class AddGuestScreen extends StatefulWidget {
-  const AddGuestScreen({super.key});
+  final String? eventId;
+
+  const AddGuestScreen({super.key, this.eventId});
 
   @override
   State<AddGuestScreen> createState() => _AddGuestScreenState();
@@ -27,52 +32,39 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
 
   bool _isLoading = false;
 
-  void _saveGuest() async {
-    if (!_formKey.currentState!.validate()) return;
+  Future<void> _saveGuest() async {
+    if (_isLoading || !_formKey.currentState!.validate()) return;
 
-    setState(() {
-      _isLoading = true;
-    });
+    await completeCreateFormSave(
+      context,
+      setLoading: (loading) => setState(() => _isLoading = loading),
+      successMessage: CreateFormMessages.guestAdded,
+      save: () async {
+        String dbStatus;
+        if (_selectedStatus == 'going') {
+          dbStatus = 'accepted';
+        } else if (_selectedStatus == 'maybe') {
+          dbStatus = 'pending';
+        } else {
+          dbStatus = 'declined';
+        }
 
-    try {
-      String dbStatus;
-      if (_selectedStatus == 'going') {
-        dbStatus = 'accepted';
-      } else if (_selectedStatus == 'maybe') {
-        dbStatus = 'pending';
-      } else {
-        dbStatus = 'declined';
-      }
-
-      final guest = GuestModel(
-        id: '', // Firestore will generate this
-        name: _nameController.text.trim(),
-        status: dbStatus,
-        category: _selectedCategory,
-        additionalGuests: _plusOne ? 1 : 0,
-        dietaryRequirements: _dietaryController.text.trim().isNotEmpty
-            ? _dietaryController.text.trim()
-            : null,
-      );
-
-      await FirestoreService().addGuest(guest);
-
-      if (mounted) {
-        Navigator.pop(context);
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to add guest: $e'.tr(context))),
+        final guest = GuestModel(
+          id: '',
+          name: _nameController.text.trim(),
+          status: dbStatus,
+          category: _selectedCategory,
+          additionalGuests: _plusOne ? 1 : 0,
+          dietaryRequirements: _dietaryController.text.trim().isNotEmpty
+              ? _dietaryController.text.trim()
+              : null,
         );
-      }
-    } finally {
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-      }
-    }
+
+        final eventId =
+            widget.eventId ?? FirestoreService.cachedActiveEventId;
+        await FirestoreService().addGuest(guest, eventId: eventId);
+      },
+    );
   }
 
   @override
@@ -102,7 +94,7 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
               ),
               child: const Icon(
                 Icons.arrow_back,
-                color: Colors.black,
+                color: const Color(0xFF3B0764),
                 size: 20,
               ),
             ),
@@ -111,7 +103,7 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
         title: Text(
           'Add New Guest'.tr(context),
           style: TextStyle(
-            color: Color(0xFF1E293B),
+            color: Color(0xFF4C1D95),
             fontSize: 20,
             fontWeight: FontWeight.w700,
           ),
@@ -205,7 +197,7 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.03),
+                        color: Color(0xFF7C3AF5).withOpacity(0.03),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),
@@ -234,7 +226,7 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF1E293B),
+                                color: Color(0xFF4C1D95),
                               ),
                             ),
                             SizedBox(height: 4),
@@ -242,7 +234,7 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                               'Add another person?'.tr(context),
                               style: TextStyle(
                                 fontSize: 14,
-                                color: Color(0xFF64748B),
+                                color: Color(0xFF7C3AED),
                               ),
                             ),
                           ],
@@ -327,7 +319,7 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
       style: const TextStyle(
         fontSize: 16,
         fontWeight: FontWeight.bold,
-        color: Color(0xFF334155),
+        color: Color(0xFF5B21B6),
       ),
     );
   }
@@ -345,7 +337,7 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
+            color: Color(0xFF7C3AF5).withOpacity(0.03),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -356,7 +348,7 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
         validator: validator,
         decoration: InputDecoration(
           hintText: hintText.tr(context),
-          hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 16),
+          hintStyle: const TextStyle(color: Color(0xFFA78BFA), fontSize: 16),
           prefixIcon: Icon(icon, color: iconColor),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(16),
@@ -449,7 +441,7 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
               ? null
               : [
                   BoxShadow(
-                    color: Colors.black.withOpacity(
+                    color: Color(0xFF7C3AF5).withOpacity(
                       context.isDarkMode ? 0.2 : 0.02,
                     ),
                     blurRadius: 10,

@@ -6,7 +6,10 @@ import '../views/vendors/vendor_screen.dart';
 import '../views/budget/budget_screen.dart';
 import '../views/tasks/task_screen.dart';
 import 'bottom_nav.dart';
+import 'side_nav_rail.dart';
 import 'nav_controller.dart';
+import '../ utils/responsive_utils.dart';
+import '../widgets/event_required_gate.dart';
 import '../views/notifications/in_app_notification_listener.dart';
 import '../../services/firestore_service.dart';
 import '../../models/event_model.dart';
@@ -14,6 +17,8 @@ import '../../models/budget_item_model.dart';
 import '../../models/guest_model.dart';
 import 'package:eventflow/ utils/app_translations.dart';
 import '../MV/settings_controller.dart';
+import '../ utils/event_selection_utils.dart';
+import '../services/preferences_service.dart';
 
 class MainNavigation extends StatelessWidget {
   const MainNavigation({super.key});
@@ -34,12 +39,12 @@ class _MainNavigationContent extends StatefulWidget {
 class _MainNavigationContentState extends State<_MainNavigationContent> {
   final FirestoreService _firestoreService = FirestoreService();
 
-  final List<Widget> _screens = const [
+  static const List<Widget> _tabScreens = [
     DashboardScreen(),
-    GuestScreen(),
-    VendorScreen(),
-    BudgetScreen(),
-    TaskScreen(),
+    EventRequiredGate(child: GuestScreen()),
+    EventRequiredGate(child: VendorScreen()),
+    EventRequiredGate(child: BudgetScreen()),
+    EventRequiredGate(child: TaskScreen()),
   ];
 
   void _showEditBudgetDialog(
@@ -69,7 +74,7 @@ class _MainNavigationContentState extends State<_MainNavigationContent> {
               Text(
                 'Increase your total allocated budget to unlock your application dashboard.'
                     .tr(context),
-                style: const TextStyle(color: Color(0xFF64748B), fontSize: 13),
+                style: const TextStyle(color: Color(0xFF7C3AED), fontSize: 13),
               ),
               const SizedBox(height: 16),
               TextField(
@@ -105,7 +110,7 @@ class _MainNavigationContentState extends State<_MainNavigationContent> {
               child: Text(
                 'Cancel'.tr(context),
                 style: const TextStyle(
-                  color: Color(0xFF64748B),
+                  color: Color(0xFF7C3AED),
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -171,7 +176,7 @@ class _MainNavigationContentState extends State<_MainNavigationContent> {
               Text(
                 'Increase your maximum guest limit to unlock your application dashboard.'
                     .tr(context),
-                style: const TextStyle(color: Color(0xFF64748B), fontSize: 13),
+                style: const TextStyle(color: Color(0xFF7C3AED), fontSize: 13),
               ),
               const SizedBox(height: 16),
               TextField(
@@ -204,7 +209,7 @@ class _MainNavigationContentState extends State<_MainNavigationContent> {
               child: Text(
                 'Cancel'.tr(context),
                 style: const TextStyle(
-                  color: Color(0xFF64748B),
+                  color: Color(0xFF7C3AED),
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -255,7 +260,11 @@ class _MainNavigationContentState extends State<_MainNavigationContent> {
       stream: _firestoreService.getEventsStream(),
       builder: (context, eventSnapshot) {
         final events = eventSnapshot.data ?? [];
-        final activeEvent = events.isNotEmpty ? events.first : null;
+        final prefs = PreferencesService.instance;
+        final activeEvent = resolveActiveEvent(events, prefs);
+        if (activeEvent != null) {
+          syncSelectedEventId(activeEvent, prefs);
+        }
 
         return StreamBuilder<List<BudgetItemModel>>(
           stream: _firestoreService.getBudgetItemsStream(),
@@ -290,56 +299,72 @@ class _MainNavigationContentState extends State<_MainNavigationContent> {
                   isGuestLimitExceeded = totalGuestsCount > allowedGuestLimit;
                 }
 
+                final isTablet = ResponsiveUtils.isTablet(context);
+
                 return InAppNotificationListener(
                   child: Scaffold(
-                  body: Stack(
+                  body: Row(
                     children: [
-                      // Normal screen contents
-                      IndexedStack(
-                        index: navController.selectedIndex,
-                        sizing: StackFit.expand,
-                        children: _screens,
-                      ),
-
-                      // If limits are exceeded, display premium blocking glassmorphic blocker
-                      if (isBudgetExceeded && activeEvent != null)
-                        _buildBlockingOverlay(
-                          icon: Icons.warning_amber_rounded,
-                          accentColor: const Color(0xFFEF4444),
-                          gradientColors: [
-                            const Color(0xFFFEF2F2),
-                            const Color(0xFFFEE2E2),
-                          ],
-                          title: 'Budget Limit Exceeded! ⚠️'.tr(context),
-                          description:
-                              'Your total expenses ($totalExpenses) have exceeded your allocated budget ($allowedBudget).\n\nPlease increase your total budget in order to unlock EventFlow.'
-                                  .tr(context),
-                          buttonLabel: 'Adjust Budget Limit'.tr(context),
-                          onButtonPress: () => _showEditBudgetDialog(
-                            context,
-                            activeEvent.id,
-                            allowedBudget,
-                          ),
-                        )
-                      else if (isGuestLimitExceeded && activeEvent != null)
-                        _buildBlockingOverlay(
-                          icon: Icons.people_alt,
-                          accentColor: const Color(0xFFF59E0B),
-                          gradientColors: [
-                            const Color(0xFFFFFBEB),
-                            const Color(0xFFFEF3C7),
-                          ],
-                          title: 'Guest Limit Exceeded! 👥'.tr(context),
-                          description:
-                              'Your guest list size ($totalGuestsCount guests) has exceeded your target event capacity ($allowedGuestLimit capacity).\n\nPlease increase your target guest limit in order to unlock EventFlow.'
-                                  .tr(context),
-                          buttonLabel: 'Adjust Guest Limit'.tr(context),
-                          onButtonPress: () => _showEditGuestsDialog(
-                            context,
-                            activeEvent.id,
-                            allowedGuestLimit,
-                          ),
+                      if (isTablet)
+                        SideNavRail(
+                          selectedIndex: navController.selectedIndex,
+                          onDestinationSelected: navController.changeTab,
                         ),
+                      if (isTablet)
+                        VerticalDivider(
+                          width: 1,
+                          thickness: 1,
+                          color: Theme.of(context).dividerColor,
+                        ),
+                      Expanded(
+                        child: Stack(
+                          children: [
+                            IndexedStack(
+                              index: navController.selectedIndex,
+                              sizing: StackFit.expand,
+                              children: _tabScreens,
+                            ),
+                            if (isBudgetExceeded && activeEvent != null)
+                              _buildBlockingOverlay(
+                                icon: Icons.warning_amber_rounded,
+                                accentColor: const Color(0xFFEF4444),
+                                gradientColors: [
+                                  const Color(0xFFFEF2F2),
+                                  const Color(0xFFFEE2E2),
+                                ],
+                                title: 'Budget Limit Exceeded! ⚠️'.tr(context),
+                                description:
+                                    'Your total expenses ($totalExpenses) have exceeded your allocated budget ($allowedBudget).\n\nPlease increase your total budget in order to unlock EventFlow.'
+                                        .tr(context),
+                                buttonLabel: 'Adjust Budget Limit'.tr(context),
+                                onButtonPress: () => _showEditBudgetDialog(
+                                  context,
+                                  activeEvent.id,
+                                  allowedBudget,
+                                ),
+                              )
+                            else if (isGuestLimitExceeded && activeEvent != null)
+                              _buildBlockingOverlay(
+                                icon: Icons.people_alt,
+                                accentColor: const Color(0xFFF59E0B),
+                                gradientColors: [
+                                  const Color(0xFFFFFBEB),
+                                  const Color(0xFFFEF3C7),
+                                ],
+                                title: 'Guest Limit Exceeded! 👥'.tr(context),
+                                description:
+                                    'Your guest list size ($totalGuestsCount guests) has exceeded your target event capacity ($allowedGuestLimit capacity).\n\nPlease increase your target guest limit in order to unlock EventFlow.'
+                                        .tr(context),
+                                buttonLabel: 'Adjust Guest Limit'.tr(context),
+                                onButtonPress: () => _showEditGuestsDialog(
+                                  context,
+                                  activeEvent.id,
+                                  allowedGuestLimit,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                   bottomNavigationBar: BottomNav(
@@ -374,7 +399,7 @@ class _MainNavigationContentState extends State<_MainNavigationContent> {
   }) {
     return Positioned.fill(
       child: Container(
-        color: Colors.black.withOpacity(0.65), // Dark overlay backdrop
+        color: Color(0xFF7C3AF5).withOpacity(0.65), // Dark overlay backdrop
         child: Center(
           child: Container(
             margin: const EdgeInsets.symmetric(horizontal: 28),
@@ -388,7 +413,7 @@ class _MainNavigationContentState extends State<_MainNavigationContent> {
               borderRadius: BorderRadius.circular(32),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.3),
+                  color: Color(0xFF7C3AF5).withOpacity(0.3),
                   blurRadius: 30,
                   offset: const Offset(0, 15),
                 ),
@@ -422,7 +447,7 @@ class _MainNavigationContentState extends State<_MainNavigationContent> {
                   style: const TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w900,
-                    color: Color(0xFF1E293B),
+                    color: Color(0xFF4C1D95),
                     letterSpacing: -0.5,
                   ),
                   textAlign: TextAlign.center,

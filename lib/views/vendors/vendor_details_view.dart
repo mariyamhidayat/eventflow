@@ -5,6 +5,7 @@ import 'package:eventflow/ utils/app_translations.dart';
 import '../../models/vendor_model.dart';
 import '../../services/firestore_service.dart';
 import 'add_vendor_view.dart';
+import '../../ utils/create_form_feedback.dart';
 
 class VendorDetailsScreen extends StatefulWidget {
   final String vendorId;
@@ -119,7 +120,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
                 ),
                 child: const Icon(
                   Icons.arrow_back,
-                  color: Color(0xFF1E293B),
+                  color: Color(0xFF4C1D95),
                   size: 20,
                 ),
               ),
@@ -127,7 +128,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
             title: Text(
               vendor.name,
               style: const TextStyle(
-                color: Color(0xFF0F172A),
+                color: Color(0xFF3B0764),
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),
@@ -135,14 +136,10 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
             centerTitle: true,
             actions: [
               GestureDetector(
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => AddVendorScreen(vendor: vendor),
-                    ),
-                  );
-                },
+                onTap: () => openCreateFormAndShowSuccess(
+                  context,
+                  AddVendorScreen(vendor: vendor),
+                ),
                 child: Container(
                   margin: const EdgeInsets.only(right: 16, top: 8, bottom: 8),
                   padding: const EdgeInsets.all(8),
@@ -153,7 +150,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
                   ),
                   child: const Icon(
                     Icons.edit,
-                    color: Color(0xFF1E293B),
+                    color: Color(0xFF4C1D95),
                     size: 18,
                   ),
                 ),
@@ -201,10 +198,10 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
 
     // Determine category styling
     Color categoryBg = const Color(0xFFEEF2FF);
-    Color categoryText = const Color(0xFF4F46E5);
+    Color categoryText = const Color(0xFF7C3AF5);
     if (vendor.category.toLowerCase().contains('photo')) {
-      categoryBg = const Color(0xFFEFF6FF);
-      categoryText = const Color(0xFF3B82F6);
+      categoryBg = const Color(0xFFF3E8FF);
+      categoryText = const Color(0xFF7C3AF5);
     } else if (vendor.category.toLowerCase().contains('music')) {
       categoryBg = const Color(0xFFFAF5FF);
       categoryText = const Color(0xFFA855F7);
@@ -212,7 +209,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
 
     // Determine status styling
     Color statusBg = const Color(0xFFF1F5F9);
-    Color statusText = const Color(0xFF64748B);
+    Color statusText = const Color(0xFF7C3AED);
     IconData statusIcon = Icons.info_outline;
 
     if (vendor.isBooked) {
@@ -220,8 +217,8 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
       statusText = const Color(0xFF059669);
       statusIcon = Icons.check_circle_outline;
     } else if (vendor.isContacted) {
-      statusBg = const Color(0xFFEFF6FF);
-      statusText = const Color(0xFF2563EB);
+      statusBg = const Color(0xFFF3E8FF);
+      statusText = const Color(0xFF7C3AF5);
       statusIcon = Icons.phone_in_talk_outlined;
     } else if (vendor.isInquiry) {
       statusBg = const Color(0xFFFEF3C7);
@@ -237,7 +234,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
         borderRadius: BorderRadius.circular(30),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF4F46E5).withOpacity(0.04),
+            color: const Color(0xFF7C3AF5).withOpacity(0.04),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
@@ -258,7 +255,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
                     colors: [
                       Color(0xFF8B5CF6),
                       Color(0xFFEC4899),
-                      Color(0xFF3B82F6),
+                      Color(0xFF7C3AF5),
                     ],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -304,7 +301,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.1),
+                        color: Color(0xFF7C3AF5).withOpacity(0.1),
                         blurRadius: 4,
                       ),
                     ],
@@ -400,7 +397,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
-                  color: Color(0xFF94A3B8),
+                  color: Color(0xFFA78BFA),
                 ),
               ),
               Text(
@@ -408,7 +405,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
                 style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w900,
-                  color: Color(0xFF0F172A),
+                  color: Color(0xFF3B0764),
                 ),
               ),
             ],
@@ -427,7 +424,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
         borderRadius: BorderRadius.circular(30),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF4F46E5).withOpacity(0.04),
+            color: const Color(0xFF7C3AF5).withOpacity(0.04),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
@@ -441,14 +438,14 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
             style: const TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w800,
-              color: Color(0xFF0F172A),
+              color: Color(0xFF3B0764),
             ),
           ),
           const SizedBox(height: 20),
           _buildContactItem(
             icon: Icons.person_outline,
             iconBg: const Color(0xFFEEF2FF),
-            iconColor: const Color(0xFF6366F1),
+            iconColor: const Color(0xFF9333EA),
             title: 'Contact Person'.tr(context),
             value: vendor.contactName ?? 'Not Provided'.tr(context),
           ),
@@ -501,7 +498,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
                 style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF94A3B8),
+                  color: Color(0xFFA78BFA),
                   letterSpacing: 0.5,
                 ),
               ),
@@ -511,7 +508,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
                 style: const TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF1E293B),
+                  color: Color(0xFF4C1D95),
                 ),
               ),
             ],
@@ -540,11 +537,11 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
       paymentDotColor = const Color(0xFFF59E0B);
     }
 
-    Color bookingDotColor = const Color(0xFF94A3B8);
+    Color bookingDotColor = const Color(0xFFA78BFA);
     if (vendor.isBooked) {
       bookingDotColor = const Color(0xFF10B981);
     } else if (vendor.isContacted) {
-      bookingDotColor = const Color(0xFF3B82F6);
+      bookingDotColor = const Color(0xFF7C3AF5);
     } else if (vendor.isInquiry) {
       bookingDotColor = const Color(0xFFFBBF24);
     }
@@ -557,7 +554,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
         borderRadius: BorderRadius.circular(30),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF4F46E5).withOpacity(0.04),
+            color: const Color(0xFF7C3AF5).withOpacity(0.04),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
@@ -571,7 +568,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
             style: const TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w800,
-              color: Color(0xFF0F172A),
+              color: Color(0xFF3B0764),
             ),
           ),
           const SizedBox(height: 20),
@@ -597,7 +594,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF1E293B),
+                          color: Color(0xFF4C1D95),
                         ),
                       ),
                     ],
@@ -623,7 +620,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF1E293B),
+                          color: Color(0xFF4C1D95),
                         ),
                       ),
                     ],
@@ -643,7 +640,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
               //       style: const TextStyle(
               //         fontSize: 15,
               //         fontWeight: FontWeight.bold,
-              //         color: Color(0xFF1E293B),
+              //         color: Color(0xFF4C1D95),
               //       ),
               //     ),
               //   ),
@@ -656,7 +653,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
                     style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF1E293B),
+                      color: Color(0xFF4C1D95),
                     ),
                   ),
                 ),
@@ -677,7 +674,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
           style: const TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF94A3B8),
+            color: Color(0xFFA78BFA),
             letterSpacing: 0.5,
           ),
         ),
@@ -723,7 +720,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
               fontSize: 15,
               fontWeight: FontWeight.w600,
               fontStyle: FontStyle.italic,
-              color: Color(0xFF4F46E5),
+              color: Color(0xFF7C3AF5),
               height: 1.4,
             ),
           ),
@@ -740,11 +737,11 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
         decoration: BoxDecoration(
           color: Colors.white,
           border: Border(
-            top: BorderSide(color: Colors.black.withValues(alpha: 0.06)),
+            top: BorderSide(color: Color(0xFF7C3AF5).withValues(alpha: 0.06)),
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.06),
+              color: Color(0xFF7C3AF5).withValues(alpha: 0.06),
               blurRadius: 12,
               offset: const Offset(0, -4),
             ),
@@ -789,14 +786,10 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
                   ),
                 ),
                 child: ElevatedButton.icon(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => AddVendorScreen(vendor: vendor),
-                      ),
-                    );
-                  },
+                  onPressed: () => openCreateFormAndShowSuccess(
+                    context,
+                    AddVendorScreen(vendor: vendor),
+                  ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.transparent,
                     shadowColor: Colors.transparent,
@@ -843,7 +836,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: const Color(0xFF1E293B), size: 18),
+            Icon(icon, color: const Color(0xFF4C1D95), size: 18),
             const SizedBox(width: 6),
             Flexible(
               child: Text(
@@ -852,7 +845,7 @@ class _VendorDetailsScreenState extends State<VendorDetailsScreen> {
                 style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF1E293B),
+                  color: Color(0xFF4C1D95),
                 ),
               ),
             ),

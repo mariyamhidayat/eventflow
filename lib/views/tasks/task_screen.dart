@@ -9,6 +9,7 @@ import '../../models/task_model.dart';
 import '../../models/event_model.dart';
 import '../../services/firestore_service.dart';
 import 'add_task_view.dart';
+import '../../ utils/create_form_feedback.dart';
 import '../dashboard/dashboard_view.dart';
 import '../events/event_detail_view.dart';
 import '../auth/profile_view.dart';
@@ -123,12 +124,11 @@ class _TaskScreenState extends State<TaskScreen> {
           width: 64,
           height: 64,
           child: FloatingActionButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const AddTaskScreen()),
-              );
-            },
+            heroTag: 'fab-tasks',
+            onPressed: () => openCreateFormAndShowSuccess(
+              context,
+              const AddTaskScreen(),
+            ),
             backgroundColor: const Color(0xFF7C3AF5),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(20),
@@ -205,7 +205,7 @@ class _TaskScreenState extends State<TaskScreen> {
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
-                          color: Color(0xFF64748B),
+                          color: Color(0xFF7C3AED),
                         ),
                       ),
                     ),
@@ -279,7 +279,7 @@ class _TaskScreenState extends State<TaskScreen> {
                   '$remainingCount tasks remaining'.tr(context),
                   style: const TextStyle(
                     fontSize: 14,
-                    color: Color(0xFF64748B),
+                    color: Color(0xFF7C3AED),
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -361,7 +361,7 @@ class _TaskScreenState extends State<TaskScreen> {
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(context.isDarkMode ? 0.2 : 0.02),
+              color: Color(0xFF7C3AF5).withOpacity(context.isDarkMode ? 0.2 : 0.02),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -415,7 +415,7 @@ class _TaskScreenState extends State<TaskScreen> {
           Text(
             title,
             style: const TextStyle(
-              color: Color(0xFF94A3B8),
+              color: Color(0xFFA78BFA),
               fontSize: 12,
               fontWeight: FontWeight.bold,
               letterSpacing: 1,
@@ -458,7 +458,7 @@ class _TaskScreenState extends State<TaskScreen> {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(context.isDarkMode ? 0.2 : 0.02),
+            color: Color(0xFF7C3AF5).withOpacity(context.isDarkMode ? 0.2 : 0.02),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -520,7 +520,7 @@ class _TaskScreenState extends State<TaskScreen> {
                                   task.description,
                                   style: const TextStyle(
                                     fontSize: 14,
-                                    color: Color(0xFF64748B),
+                                    color: Color(0xFF7C3AED),
                                   ),
                                 ),
                               ],
@@ -662,7 +662,7 @@ class _TaskScreenState extends State<TaskScreen> {
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF94A3B8),
+                    color: Color(0xFFA78BFA),
                     decoration: TextDecoration.lineThrough,
                   ),
                 ),
@@ -685,7 +685,7 @@ class _TaskScreenState extends State<TaskScreen> {
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
-                            color: Color(0xFF94A3B8),
+                            color: Color(0xFFA78BFA),
                           ),
                         ),
                       ],

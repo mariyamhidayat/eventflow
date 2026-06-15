@@ -7,6 +7,8 @@ import 'package:eventflow/ utils/fix_const.dart';
 import 'package:eventflow/ utils/restore_lines.dart';
 import '../../models/task_model.dart';
 import '../../services/firestore_service.dart';
+import '../../ utils/create_form_feedback.dart';
+import '../../ utils/create_form_save.dart';
 
 class AddTaskScreen extends StatefulWidget {
   const AddTaskScreen({super.key});
@@ -74,15 +76,16 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
     }
   }
 
-  void _saveTask() async {
-    if (_formKey.currentState!.validate()) {
-      setState(() {
-        _isLoading = true;
-      });
+  Future<void> _saveTask() async {
+    if (_isLoading || !_formKey.currentState!.validate()) return;
 
-      try {
+    await completeCreateFormSave(
+      context,
+      setLoading: (loading) => setState(() => _isLoading = loading),
+      successMessage: CreateFormMessages.taskAdded,
+      save: () async {
         final task = TaskModel(
-          id: '', // Firestore will generate this
+          id: '',
           title: _titleController.text.trim(),
           description: _descriptionController.text.trim(),
           dueDate: _dueDateController.text.trim(),
@@ -92,25 +95,10 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
           category: _category.toUpperCase(),
         );
 
-        await _firestoreService.addTask(task);
-
-        if (mounted) {
-          Navigator.pop(context);
-        }
-      } catch (e) {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error adding task: $e'.tr(context))),
-          );
-        }
-      } finally {
-        if (mounted) {
-          setState(() {
-            _isLoading = false;
-          });
-        }
-      }
-    }
+        final eventId = FirestoreService.cachedActiveEventId;
+        await _firestoreService.addTask(task, eventId: eventId);
+      },
+    );
   }
 
   @override
@@ -121,13 +109,13 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
         backgroundColor: context.cardColor,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF0F172A)),
+          icon: const Icon(Icons.arrow_back, color: Color(0xFF3B0764)),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'Add Task'.tr(context),
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: Color(0xFF3B0764),
             fontSize: 20,
             fontWeight: FontWeight.bold,
           ),
@@ -278,7 +266,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
       validator: validator,
       decoration: InputDecoration(
         hintText: hint.tr(context),
-        hintStyle: const TextStyle(color: Color(0xFF94A3B8)),
+        hintStyle: const TextStyle(color: Color(0xFFA78BFA)),
         filled: true,
         fillColor: const Color(0xFFF1F5F9),
         border: OutlineInputBorder(

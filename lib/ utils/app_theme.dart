@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'app_colors.dart';
 
 ThemeData buildAppLightTheme() {
-  const seed = Color(0xFF7C3AF5);
+  const seed = AppColors.primary;
   final colorScheme = ColorScheme.fromSeed(
     seedColor: seed,
     brightness: Brightness.light,
@@ -10,46 +11,44 @@ ThemeData buildAppLightTheme() {
     useMaterial3: true,
     brightness: Brightness.light,
     colorScheme: colorScheme,
-    scaffoldBackgroundColor: const Color(0xFFF8FAFC),
-    cardColor: Colors.white,
-    dividerColor: const Color(0xFFE2E8F0),
+    scaffoldBackgroundColor: AppColors.lightBg,
+    cardColor: AppColors.lightCard,
+    dividerColor: AppColors.lightDivider,
     appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xFFF8FAFC),
-      foregroundColor: Color(0xFF0F172A),
-      iconTheme: IconThemeData(color: Color(0xFF0F172A)),
+      backgroundColor: AppColors.lightBg,
+      foregroundColor: AppColors.textPrimary,
+      iconTheme: IconThemeData(color: AppColors.textPrimary),
       titleTextStyle: TextStyle(
-        color: Color(0xFF0F172A),
+        color: AppColors.textPrimary,
         fontSize: 20,
         fontWeight: FontWeight.bold,
       ),
       elevation: 0,
     ),
     bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.lightCard,
       selectedItemColor: seed,
-      unselectedItemColor: Color(0xFF94A3B8),
+      unselectedItemColor: Color(0xFFA78BFA),
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.lightCard,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
     ),
     bottomSheetTheme: const BottomSheetThemeData(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.lightCard,
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: Colors.white,
+      fillColor: AppColors.lightCard,
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
     ),
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
-      backgroundColor: Color(0xFF6B46FF),
+      backgroundColor: AppColors.primary,
       foregroundColor: Colors.white,
     ),
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStateProperty.resolveWith(
-        (states) => states.contains(WidgetState.selected)
-            ? seed
-            : null,
+        (states) => states.contains(WidgetState.selected) ? seed : null,
       ),
       trackColor: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.selected)
@@ -61,7 +60,7 @@ ThemeData buildAppLightTheme() {
 }
 
 ThemeData buildAppDarkTheme() {
-  const seed = Color(0xFF7C3AF5);
+  const seed = AppColors.primary;
   final colorScheme = ColorScheme.fromSeed(
     seedColor: seed,
     brightness: Brightness.dark,
@@ -70,11 +69,11 @@ ThemeData buildAppDarkTheme() {
     useMaterial3: true,
     brightness: Brightness.dark,
     colorScheme: colorScheme,
-    scaffoldBackgroundColor: const Color(0xFF121212),
-    cardColor: const Color(0xFF1E1E1E),
-    dividerColor: const Color(0xFF2C2C2C),
+    scaffoldBackgroundColor: AppColors.darkBg,
+    cardColor: AppColors.darkCard,
+    dividerColor: AppColors.darkDivider,
     appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xFF121212),
+      backgroundColor: AppColors.darkBg,
       foregroundColor: Colors.white,
       iconTheme: IconThemeData(color: Colors.white),
       titleTextStyle: TextStyle(
@@ -85,31 +84,29 @@ ThemeData buildAppDarkTheme() {
       elevation: 0,
     ),
     bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-      backgroundColor: Color(0xFF1E1E1E),
+      backgroundColor: AppColors.darkCard,
       selectedItemColor: seed,
-      unselectedItemColor: Color(0xFF94A3B8),
+      unselectedItemColor: Color(0xFFA78BFA),
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: const Color(0xFF1E1E1E),
+      backgroundColor: AppColors.darkCard,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
     ),
     bottomSheetTheme: const BottomSheetThemeData(
-      backgroundColor: Color(0xFF1E1E1E),
+      backgroundColor: AppColors.darkCard,
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: const Color(0xFF2C2C2C),
+      fillColor: AppColors.darkSurface,
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
     ),
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
-      backgroundColor: Color(0xFF6B46FF),
+      backgroundColor: AppColors.primary,
       foregroundColor: Colors.white,
     ),
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStateProperty.resolveWith(
-        (states) => states.contains(WidgetState.selected)
-            ? seed
-            : null,
+        (states) => states.contains(WidgetState.selected) ? seed : null,
       ),
       trackColor: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.selected)

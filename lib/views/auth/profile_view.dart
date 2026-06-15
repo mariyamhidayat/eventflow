@@ -6,6 +6,9 @@ import 'package:image_picker/image_picker.dart';
 import '../../models/user_model.dart';
 import '../../services/firestore_service.dart';
 import '../../widgets/user_profile_avatar.dart';
+import 'package:provider/provider.dart';
+import '../../view_models/auth_viewmodel.dart';
+import '../../services/preferences_service.dart';
 import 'login_screen.dart';
 import 'edit_profile_view.dart';
 import '../settings/settings_view.dart';
@@ -84,7 +87,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Future<void> _signOut() async {
-    await _auth.signOut();
+    try {
+      await context.read<AuthViewModel>().signOut();
+    } catch (_) {
+      await _auth.signOut();
+      await PreferencesService.instance.clearOnLogout();
+    }
     if (mounted) {
       Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute(builder: (context) => const LoginScreen()),
@@ -425,7 +433,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       borderRadius: BorderRadius.circular(24),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(
+                          color: Color(0xFF7C3AF5).withOpacity(
                             context.isDarkMode ? 0.2 : 0.05,
                           ),
                           blurRadius: 20,
@@ -438,8 +446,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       children: [
                         _buildProfileItem(
                           icon: Icons.person,
-                          iconBgColor: const Color(0xFFEFF6FF),
-                          iconColor: const Color(0xFF3B82F6),
+                          iconBgColor: const Color(0xFFF3E8FF),
+                          iconColor: const Color(0xFF7C3AF5),
                           label: 'FULL NAME',
                           value: fullName,
                         ),
@@ -503,7 +511,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           }
                         }
                       },
-                      icon: const Icon(Icons.edit, color: Color(0xFF64748B)),
+                      icon: const Icon(Icons.edit, color: Color(0xFF7C3AED)),
                       label: Text(
                         'Edit Profile'.tr(context),
                         style: TextStyle(
@@ -585,7 +593,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Text(
                   label.tr(context),
                   style: const TextStyle(
-                    color: Color(0xFF94A3B8),
+                    color: Color(0xFFA78BFA),
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 1.0,
@@ -595,7 +603,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Text(
                   value,
                   style: const TextStyle(
-                    color: Color(0xFF0F172A),
+                    color: Color(0xFF3B0764),
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),

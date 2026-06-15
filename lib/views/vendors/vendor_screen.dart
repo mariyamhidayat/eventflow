@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:eventflow/ utils/app_colors.dart';
 import 'package:eventflow/ utils/theme_utils.dart';
 import 'package:eventflow/ utils/app_translations.dart';
 import 'package:eventflow/ utils/currency_utils.dart';
@@ -10,6 +11,7 @@ import '../../models/vendor_model.dart';
 import '../../services/firestore_service.dart';
 import 'add_vendor_view.dart';
 import 'vendor_details_view.dart';
+import '../../ utils/create_form_feedback.dart';
 import '../notifications/notification_bell_button.dart';
 import 'package:provider/provider.dart';
 import '../../navigation/nav_controller.dart';
@@ -88,13 +90,12 @@ class _VendorScreenState extends State<VendorScreen> {
     return Scaffold(
       backgroundColor: context.bgColor,
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const AddVendorScreen()),
-          );
-        },
-        backgroundColor: Color(0xFF4F46E5),
+        heroTag: 'fab-vendors',
+        onPressed: () => openCreateFormAndShowSuccess(
+          context,
+          const AddVendorScreen(),
+        ),
+        backgroundColor: Color(0xFF7C3AF5),
         child: Icon(Icons.add, color: context.cardColor, size: 28),
       ),
       body: SafeArea(
@@ -190,7 +191,7 @@ class _VendorScreenState extends State<VendorScreen> {
                   ),
                   child: const Icon(
                     Icons.arrow_back,
-                    color: Color(0xFF4F46E5),
+                    color: Color(0xFF7C3AF5),
                     size: 20,
                   ),
                 ),
@@ -204,7 +205,7 @@ class _VendorScreenState extends State<VendorScreen> {
                     style: TextStyle(
                       fontSize: 32,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xFF4F46E5),
+                      color: Color(0xFF7C3AF5),
                     ),
                   ),
                   SizedBox(height: 4),
@@ -212,7 +213,7 @@ class _VendorScreenState extends State<VendorScreen> {
                     'Manage your event partners'.tr(context),
                     style: TextStyle(
                       fontSize: 14,
-                      color: Color(0xFF64748B),
+                      color: Color(0xFF7C3AED),
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -221,7 +222,7 @@ class _VendorScreenState extends State<VendorScreen> {
             ],
           ),
           const NotificationBellButton(
-            iconColor: Color(0xFF4F46E5),
+            iconColor: Color(0xFF7C3AF5),
             backgroundColor: Color(0xFFF1F5F9),
             size: 24,
           ),
@@ -242,11 +243,11 @@ class _VendorScreenState extends State<VendorScreen> {
           controller: _searchController,
           decoration: InputDecoration(
             hintText: 'Find a vendor...'.tr(context),
-            hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 16),
-            prefixIcon: const Icon(Icons.search, color: Color(0xFF94A3B8)),
+            hintStyle: const TextStyle(color: Color(0xFFA78BFA), fontSize: 16),
+            prefixIcon: const Icon(Icons.search, color: Color(0xFFA78BFA)),
             suffixIcon: _searchQuery.isNotEmpty
                 ? IconButton(
-                    icon: const Icon(Icons.clear, color: Color(0xFF94A3B8)),
+                    icon: const Icon(Icons.clear, color: Color(0xFFA78BFA)),
                     onPressed: _searchController.clear,
                   )
                 : null,
@@ -282,11 +283,11 @@ class _VendorScreenState extends State<VendorScreen> {
                     vertical: 12,
                   ),
                   decoration: BoxDecoration(
-                    color: isSelected ? Color(0xFF4F46E5) : context.cardColor,
+                    color: isSelected ? Color(0xFF7C3AF5) : context.cardColor,
                     borderRadius: BorderRadius.circular(24),
                     border: Border.all(
                       color: isSelected
-                          ? Color(0xFF4F46E5)
+                          ? Color(0xFF7C3AF5)
                           : const Color(0xFFF1F5F9),
                       width: 1.5,
                     ),
@@ -294,7 +295,7 @@ class _VendorScreenState extends State<VendorScreen> {
                         ? null
                         : [
                             BoxShadow(
-                              color: Colors.blueAccent.withOpacity(0.02),
+                              color: AppColors.primary.withOpacity(0.02),
                               blurRadius: 4,
                               offset: const Offset(0, 2),
                             ),
@@ -305,7 +306,7 @@ class _VendorScreenState extends State<VendorScreen> {
                     style: TextStyle(
                       color: isSelected
                           ? context.cardColor
-                          : const Color(0xFF6366F1),
+                          : const Color(0xFF9333EA),
                       fontWeight: FontWeight.w600,
                       fontSize: 14,
                     ),
@@ -350,8 +351,8 @@ class _VendorScreenState extends State<VendorScreen> {
       iconColor = const Color(0xFFEC4899);
       iconData = Icons.local_florist;
     } else if (cat.contains('PHOTO') || cat.contains('VIDEO')) {
-      iconBgColor = const Color(0xFFEFF6FF);
-      iconColor = const Color(0xFF3B82F6);
+      iconBgColor = const Color(0xFFF3E8FF);
+      iconColor = const Color(0xFF7C3AF5);
       iconData = Icons.camera_alt;
     } else if (cat.contains('FURNITURE') || cat.contains('RENTAL')) {
       iconBgColor = const Color(0xFFECFDF5);
@@ -369,9 +370,9 @@ class _VendorScreenState extends State<VendorScreen> {
       leftBorderColor = const Color(0xFF10B981);
       statusIcon = 'check';
     } else if (vendor.isContacted) {
-      statusColor = const Color(0xFF3B82F6);
-      statusBgColor = const Color(0xFFEFF6FF);
-      leftBorderColor = const Color(0xFF3B82F6);
+      statusColor = const Color(0xFF7C3AF5);
+      statusBgColor = const Color(0xFFF3E8FF);
+      leftBorderColor = const Color(0xFF7C3AF5);
       statusIcon = 'dot';
     } else {
       // inquiry (and legacy draft)
@@ -397,7 +398,7 @@ class _VendorScreenState extends State<VendorScreen> {
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.04),
+              color: Color(0xFF7C3AF5).withValues(alpha: 0.04),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -492,7 +493,7 @@ class _VendorScreenState extends State<VendorScreen> {
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
                                 letterSpacing: 1.0,
-                                color: Color(0xFF4F46E5),
+                                color: Color(0xFF7C3AF5),
                               ),
                             ),
                             const SizedBox(height: 8),
@@ -529,7 +530,7 @@ class _VendorScreenState extends State<VendorScreen> {
                               fontWeight: FontWeight.bold,
                               color: looksLikeMoney(vendor.detailText)
                                   ? context.textColor
-                                  : const Color(0xFF4F46E5),
+                                  : const Color(0xFF7C3AF5),
                             ),
                           ),
                         ),

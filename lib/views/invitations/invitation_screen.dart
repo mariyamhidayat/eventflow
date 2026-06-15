@@ -276,7 +276,7 @@ class _InvitationScreenState extends State<InvitationScreen> {
 
     return Scaffold(
       backgroundColor: context.isDarkMode
-          ? const Color(0xFF121212)
+          ? const Color(0xFF1A0B2E)
           : const Color(0xFFF8FAFC),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -347,7 +347,7 @@ class _InvitationScreenState extends State<InvitationScreen> {
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.06),
+                  color: Color(0xFF7C3AF5).withValues(alpha: 0.06),
                   blurRadius: 12,
                   offset: const Offset(0, 4),
                 ),
@@ -426,7 +426,7 @@ class _InvitationScreenState extends State<InvitationScreen> {
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(
+            color: Color(0xFF7C3AF5).withValues(
               alpha: context.isDarkMode ? 0.2 : 0.04,
             ),
             blurRadius: 20,
@@ -520,7 +520,7 @@ class _InvitationScreenState extends State<InvitationScreen> {
         height: 36,
         decoration: BoxDecoration(
           color: context.isDarkMode
-              ? const Color(0xFF2A2A2A)
+              ? const Color(0xFF3D2963)
               : const Color(0xFFF1F5F9),
           borderRadius: BorderRadius.circular(10),
         ),

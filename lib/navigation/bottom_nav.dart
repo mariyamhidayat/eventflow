@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:eventflow/ utils/theme_utils.dart';
 import 'package:eventflow/ utils/app_translations.dart';
+import 'package:eventflow/ utils/responsive_utils.dart';
+import 'app_nav_destinations.dart';
 
 class BottomNav extends StatelessWidget {
   final int? currentIndex;
@@ -10,6 +12,10 @@ class BottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (ResponsiveUtils.isTablet(context)) {
+      return const SizedBox.shrink();
+    }
+
     return Container(
       decoration: BoxDecoration(
         color: context.cardColor,
@@ -18,7 +24,7 @@ class BottomNav extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(
+            color: Color(0xFF7C3AF5).withValues(
               alpha: context.isDarkMode ? 0.25 : 0.05,
             ),
             blurRadius: 20,
@@ -32,26 +38,13 @@ class BottomNav extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _buildNavItem(context, Icons.home_filled, 'Home'.tr(context), 0),
-              _buildNavItem(context, Icons.people, 'Guests'.tr(context), 1),
-              _buildNavItem(
-                context,
-                Icons.storefront,
-                'Vendors'.tr(context),
-                2,
-              ),
-              _buildNavItem(
-                context,
-                Icons.account_balance_wallet,
-                'Budget'.tr(context),
-                3,
-              ),
-              _buildNavItem(
-                context,
-                Icons.check_circle_outline,
-                'Tasks'.tr(context),
-                4,
-              ),
+              for (var i = 0; i < kMainNavDestinations.length; i++)
+                _buildNavItem(
+                  context,
+                  kMainNavDestinations[i].icon,
+                  kMainNavDestinations[i].labelKey.tr(context),
+                  i,
+                ),
             ],
           ),
         ),
@@ -86,7 +79,7 @@ class BottomNav extends StatelessWidget {
             const SizedBox(height: 12),
           Icon(
             icon,
-            color: isActive ? const Color(0xFF7C3AF5) : const Color(0xFF94A3B8),
+            color: isActive ? const Color(0xFF7C3AF5) : const Color(0xFFA78BFA),
             size: 24,
           ),
           const SizedBox(height: 4),
@@ -95,7 +88,7 @@ class BottomNav extends StatelessWidget {
             style: TextStyle(
               color: isActive
                   ? const Color(0xFF7C3AF5)
-                  : const Color(0xFF94A3B8),
+                  : const Color(0xFFA78BFA),
               fontSize: 10,
               fontWeight: isActive ? FontWeight.bold : FontWeight.w600,
             ),

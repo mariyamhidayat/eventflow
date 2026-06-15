@@ -81,13 +81,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         backgroundColor: context.cardColor,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF0F172A)),
+          icon: const Icon(Icons.arrow_back, color: Color(0xFF3B0764)),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'Edit Profile'.tr(context),
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: Color(0xFF3B0764),
             fontSize: 20,
             fontWeight: FontWeight.bold,
           ),
@@ -123,7 +123,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 TextFormField(
                   initialValue: widget.user.email,
                   readOnly: true,
-                  style: const TextStyle(color: Color(0xFF94A3B8)),
+                  style: const TextStyle(color: Color(0xFFA78BFA)),
                   decoration: InputDecoration(
                     filled: true,
                     fillColor: const Color(0xFFF1F5F9),
@@ -194,7 +194,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       validator: validator,
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(color: Color(0xFF94A3B8)),
+        hintStyle: const TextStyle(color: Color(0xFFA78BFA)),
         filled: true,
         fillColor: const Color(0xFFF1F5F9),
         border: OutlineInputBorder(

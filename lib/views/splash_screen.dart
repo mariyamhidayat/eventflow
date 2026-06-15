@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:eventflow/ utils/theme_utils.dart';
-import 'package:eventflow/ utils/app_translations.dart';
-import 'package:eventflow/ utils/refactor.dart';
-import 'package:eventflow/ utils/refactor_deep.dart';
-import 'package:eventflow/ utils/fix_const.dart';
-import 'package:eventflow/ utils/restore_lines.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:provider/provider.dart';
 import 'package:eventflow/views/auth/login_screen.dart';
+import 'package:eventflow/navigation/main_navigation.dart';
+import 'package:eventflow/navigation/nav_controller.dart';
+import 'package:eventflow/MV/settings_controller.dart';
+import 'package:eventflow/services/firestore_service.dart';
+import 'package:eventflow/services/preferences_service.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -18,18 +19,48 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    _navigateToLogin();
+    _resolveStartupRoute();
   }
 
-  Future<void> _navigateToLogin() async {
-    // 2-3 seconds delay as requested
-    await Future.delayed(const Duration(seconds: 3));
-    if (mounted) {
+  /// Shows branding briefly, then routes based on Firebase + local session.
+  Future<void> _resolveStartupRoute() async {
+    await Future.delayed(const Duration(seconds: 2));
+    if (!mounted) return;
+
+    final prefs = PreferencesService.instance;
+    final user = FirebaseAuth.instance.currentUser;
+
+    if (user != null) {
+      final cached = prefs.getUserProfile();
+      await prefs.persistAuthSession(
+        userId: user.uid,
+        email: user.email ?? cached?.email ?? '',
+        fullName: user.displayName ?? cached?.fullName ?? 'User',
+        role: cached?.role ?? 'Organizer',
+        profileImageUrl: user.photoURL ?? cached?.profileImageUrl,
+      );
+
+      if (!mounted) return;
+      context.read<NavController>().resetToHome();
+      FirestoreService().ensureUserDocument(user);
+      context.read<SettingsController>().initFromFirestore();
+
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const LoginScreen()),
+        MaterialPageRoute(builder: (context) => const MainNavigation()),
       );
+      return;
     }
+
+    if (prefs.isLoggedIn) {
+      await prefs.clearOnLogout();
+    }
+
+    if (!mounted) return;
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const LoginScreen()),
+    );
   }
 
   @override
@@ -43,8 +74,8 @@ class _SplashScreenState extends State<SplashScreen> {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFFE26CAE), // Top pink color
-              Color(0xFFBA4AA1), // Bottom purple color
+              Color(0xFFE26CAE),
+              Color(0xFFBA4AA1),
             ],
           ),
         ),
@@ -56,13 +87,12 @@ class _SplashScreenState extends State<SplashScreen> {
                 RichText(
                   text: TextSpan(
                     style: TextStyle(
-                      fontSize: 48, // Large font size to match the image
-                      fontWeight: FontWeight.w900, // Very bold font
-                      letterSpacing:
-                          -1.0, // Slight negative letter spacing for tight look
+                      fontSize: 48,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: -1.0,
                       shadows: [
                         Shadow(
-                          color: Colors.black.withOpacity(0.15),
+                          color: Color(0xFF7C3AF5).withValues(alpha: 0.15),
                           offset: const Offset(0, 4),
                           blurRadius: 10,
                         ),
@@ -77,17 +107,17 @@ class _SplashScreenState extends State<SplashScreen> {
                         text: 'Flow',
                         style: TextStyle(
                           color: Color(0xFFF0E596),
-                        ), // Pale yellow/cream color
+                        ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 12), // Spacing between text and line
+                const SizedBox(height: 12),
                 Container(
                   width: 50,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.8),
+                    color: Colors.white.withValues(alpha: 0.8),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),

@@ -45,6 +45,7 @@ class _InAppNotificationListenerState extends State<InAppNotificationListener> {
     // Only alerts created after the app session started (e.g. RSVP just now,
     // vendor inquiry sync, budget alert) — not old records on screen open.
     final freshlyArrived = active.where((n) {
+      if (n.isVenue) return false;
       if (_knownNotificationIds.contains(n.id)) return false;
       if (n.isRead) return false;
       return n.createdAt.isAfter(

@@ -6,6 +6,7 @@ import '../../models/budget_item_model.dart';
 import '../../models/event_model.dart';
 import '../../services/firestore_service.dart';
 import 'add_budget_item_view.dart';
+import '../../ utils/create_form_feedback.dart';
 import 'package:provider/provider.dart';
 import '../../navigation/nav_controller.dart';
 
@@ -70,13 +71,12 @@ class _BudgetScreenState extends State<BudgetScreen> {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const AddExpenseScreen()),
-          );
-        },
-        backgroundColor: const Color(0xFF6B46FF),
+        heroTag: 'fab-budget',
+        onPressed: () => openCreateFormAndShowSuccess(
+          context,
+          const AddExpenseScreen(),
+        ),
+        backgroundColor: const Color(0xFF7C3AF5),
         child: Icon(Icons.add, color: context.cardColor, size: 28),
       ),
       body: SafeArea(
@@ -215,13 +215,13 @@ class _BudgetScreenState extends State<BudgetScreen> {
           end: Alignment.bottomRight,
           colors: [
             Color(0xFF8B5CF6),
-            Color(0xFF6366F1),
+            Color(0xFF9333EA),
           ], // Purple to Indigo gradient
         ),
         borderRadius: BorderRadius.circular(30),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF6366F1).withOpacity(0.3),
+            color: const Color(0xFF9333EA).withOpacity(0.3),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
@@ -372,7 +372,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
             child: LinearProgressIndicator(
               value: usagePercent / 100,
               minHeight: 8,
-              backgroundColor: Colors.black.withOpacity(0.2),
+              backgroundColor: Color(0xFF7C3AF5).withOpacity(0.2),
               valueColor: const AlwaysStoppedAnimation<Color>(
                 Color(0xFF34D399),
               ),
@@ -413,7 +413,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
                       ? null
                       : [
                           BoxShadow(
-                            color: Colors.black.withOpacity(
+                            color: Color(0xFF7C3AF5).withOpacity(
                               context.isDarkMode ? 0.2 : 0.02,
                             ),
                             blurRadius: 4,
@@ -450,7 +450,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
             style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF94A3B8),
+              color: Color(0xFFA78BFA),
               letterSpacing: 1.0,
             ),
           ),
@@ -513,7 +513,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
     if (cat == 'VENUE') {
       icon = Icons.apartment;
       iconBgColor = const Color(0xFFEEF2FF);
-      iconColor = const Color(0xFF6366F1);
+      iconColor = const Color(0xFF9333EA);
     } else if (cat == 'CATERING') {
       icon = Icons.fastfood;
       iconBgColor = const Color(0xFFFFF7ED);
@@ -539,7 +539,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(context.isDarkMode ? 0.2 : 0.02),
+            color: Color(0xFF7C3AF5).withOpacity(context.isDarkMode ? 0.2 : 0.02),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),

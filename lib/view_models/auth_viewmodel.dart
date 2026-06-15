@@ -3,12 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import '../services/firestore_service.dart';
+import '../services/preferences_service.dart';
 
 enum UserRole { organizer, staff }
 
 class AuthViewModel extends ChangeNotifier {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirestoreService _firestoreService = FirestoreService();
+  final PreferencesService _preferences = PreferencesService.instance;
 
   final GoogleSignIn _googleSignIn = GoogleSignIn();
 
@@ -53,6 +55,40 @@ class AuthViewModel extends ChangeNotifier {
 
   String get _roleLabel =>
       _selectedRole == UserRole.organizer ? 'Organizer' : 'Staff';
+
+  Future<void> _persistAuthSession({
+    String? fullName,
+    String? role,
+  }) async {
+    final user = _auth.currentUser;
+    if (user == null) return;
+
+    try {
+      await _preferences.persistAuthSession(
+        userId: user.uid,
+        email: user.email ?? '',
+        fullName: fullName ?? user.displayName ?? 'User',
+        role: role ?? 'Organizer',
+        profileImageUrl: user.photoURL,
+      );
+    } catch (e, stack) {
+      debugPrint('persistAuthSession failed: $e\n$stack');
+    }
+  }
+
+  /// Signs out from Firebase/Google and clears local session preferences.
+  Future<void> signOut() async {
+    try {
+      if (!kIsWeb) {
+        await _googleSignIn.signOut();
+      }
+      await _auth.signOut();
+      await _preferences.clearOnLogout();
+    } catch (e, stack) {
+      debugPrint('signOut failed: $e\n$stack');
+      rethrow;
+    }
+  }
 
   Future<void> _ensureFirestoreUserSafely({
     String? fullName,
@@ -102,6 +138,7 @@ class AuthViewModel extends ChangeNotifier {
         email: _email.trim(),
         password: _password,
       );
+      await _persistAuthSession();
       _isLoading = false;
       notifyListeners();
       onSuccess();
@@ -128,6 +165,10 @@ class AuthViewModel extends ChangeNotifier {
       if (kIsWeb) {
         final authProvider = GoogleAuthProvider();
         await _auth.signInWithPopup(authProvider);
+        await _persistAuthSession(
+          fullName: _auth.currentUser?.displayName,
+          role: 'Organizer',
+        );
         _isLoading = false;
         notifyListeners();
         onSuccess();
@@ -162,6 +203,10 @@ class AuthViewModel extends ChangeNotifier {
       );
 
       await _auth.signInWithCredential(credential);
+      await _persistAuthSession(
+        fullName: googleUser.displayName,
+        role: 'Organizer',
+      );
       _isLoading = false;
       notifyListeners();
       onSuccess();
@@ -247,6 +292,10 @@ class AuthViewModel extends ChangeNotifier {
         debugPrint('updateDisplayName failed: $e');
       }
 
+      await _persistAuthSession(
+        fullName: _name.trim(),
+        role: _roleLabel,
+      );
       _isLoading = false;
       notifyListeners();
       onSuccess();

@@ -8,7 +8,10 @@ import 'package:eventflow/ utils/restore_lines.dart';
 import '../../models/guest_model.dart';
 import '../../models/event_model.dart';
 import '../../services/firestore_service.dart';
+import '../../services/preferences_service.dart';
+import '../../ utils/event_selection_utils.dart';
 import 'add_guest_view.dart';
+import '../../ utils/create_form_feedback.dart';
 import 'package:provider/provider.dart';
 import '../../navigation/nav_controller.dart';
 
@@ -106,10 +109,14 @@ class _GuestScreenState extends State<GuestScreen> {
           ],
         ),
         child: FloatingActionButton(
+          heroTag: 'fab-guests',
           onPressed: () {
-            Navigator.push(
+            final eventId =
+                FirestoreService.cachedActiveEventId ??
+                PreferencesService.instance.getSelectedEventId();
+            openCreateFormAndShowSuccess(
               context,
-              MaterialPageRoute(builder: (context) => const AddGuestScreen()),
+              AddGuestScreen(eventId: eventId),
             );
           },
           backgroundColor: Colors.transparent,
@@ -121,7 +128,10 @@ class _GuestScreenState extends State<GuestScreen> {
         stream: _eventsStream,
         builder: (context, eventSnapshot) {
           final events = eventSnapshot.data ?? [];
-          final activeEvent = events.isNotEmpty ? events.first : null;
+          final activeEvent = resolveActiveEvent(
+            events,
+            PreferencesService.instance,
+          );
           final int targetGuests = activeEvent?.totalGuests ?? 0;
           final showEventLoading =
               eventSnapshot.connectionState == ConnectionState.waiting &&
@@ -294,18 +304,19 @@ class _GuestScreenState extends State<GuestScreen> {
                       ),
                       child: const Icon(
                         Icons.arrow_back,
-                        color: Color(0xFF1F2937),
+                        color: Color(0xFF4C1D95),
                         size: 20,
                       ),
                     ),
                   ),
                   GestureDetector(
                     onTap: () {
-                      Navigator.push(
+                      final eventId =
+                          FirestoreService.cachedActiveEventId ??
+                          PreferencesService.instance.getSelectedEventId();
+                      openCreateFormAndShowSuccess(
                         context,
-                        MaterialPageRoute(
-                          builder: (context) => const AddGuestScreen(),
-                        ),
+                        AddGuestScreen(eventId: eventId),
                       );
                     },
                     child: Container(
@@ -349,7 +360,7 @@ class _GuestScreenState extends State<GuestScreen> {
                         style: TextStyle(
                           fontSize: 40,
                           fontWeight: FontWeight.w900,
-                          color: Color(0xFF0F172A),
+                          color: Color(0xFF3B0764),
                           height: 1.0,
                         ),
                       ),
@@ -372,7 +383,7 @@ class _GuestScreenState extends State<GuestScreen> {
                         style: const TextStyle(
                           fontSize: 36,
                           fontWeight: FontWeight.w900,
-                          color: Color(0xFF1E293B),
+                          color: Color(0xFF4C1D95),
                           height: 1.0,
                         ),
                       ),
@@ -383,7 +394,7 @@ class _GuestScreenState extends State<GuestScreen> {
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 1.5,
-                          color: Color(0xFF64748B),
+                          color: Color(0xFF7C3AED),
                         ),
                       ),
                     ],
@@ -407,7 +418,7 @@ class _GuestScreenState extends State<GuestScreen> {
           borderRadius: BorderRadius.circular(30),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.03),
+              color: Color(0xFF7C3AF5).withOpacity(0.03),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -417,11 +428,11 @@ class _GuestScreenState extends State<GuestScreen> {
           controller: _searchController,
           decoration: InputDecoration(
             hintText: 'Find a guest...'.tr(context),
-            hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 15),
-            prefixIcon: const Icon(Icons.search, color: Color(0xFF94A3B8)),
+            hintStyle: const TextStyle(color: Color(0xFFA78BFA), fontSize: 15),
+            prefixIcon: const Icon(Icons.search, color: Color(0xFFA78BFA)),
             suffixIcon: _searchQuery.isNotEmpty
                 ? IconButton(
-                    icon: const Icon(Icons.clear, color: Color(0xFF94A3B8)),
+                    icon: const Icon(Icons.clear, color: Color(0xFFA78BFA)),
                     onPressed: () {
                       _searchController.clear();
                     },
@@ -506,7 +517,7 @@ class _GuestScreenState extends State<GuestScreen> {
               fontSize: 12,
               fontWeight: FontWeight.bold,
               letterSpacing: 1.0,
-              color: Color(0xFF64748B),
+              color: Color(0xFF7C3AED),
             ),
           ),
         ],
@@ -540,7 +551,7 @@ class _GuestScreenState extends State<GuestScreen> {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(context.isDarkMode ? 0.2 : 0.02),
+            color: Color(0xFF7C3AF5).withOpacity(context.isDarkMode ? 0.2 : 0.02),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -607,8 +618,8 @@ class _GuestScreenState extends State<GuestScreen> {
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                               color: isDeclined
-                                  ? const Color(0xFF94A3B8)
-                                  : const Color(0xFF0F172A),
+                                  ? const Color(0xFFA78BFA)
+                                  : const Color(0xFF3B0764),
                               decoration: isDeclined
                                   ? TextDecoration.lineThrough
                                   : null,
@@ -621,7 +632,7 @@ class _GuestScreenState extends State<GuestScreen> {
                               guest.dietaryRequirements!,
                               style: const TextStyle(
                                 fontSize: 13,
-                                color: Color(0xFF64748B),
+                                color: Color(0xFF7C3AED),
                               ),
                             ),
                           ],
@@ -679,7 +690,7 @@ class _GuestScreenState extends State<GuestScreen> {
                             : () => _declineGuest(guest),
                         icon: const Icon(
                           Icons.close,
-                          color: Color(0xFF94A3B8),
+                          color: Color(0xFFA78BFA),
                           size: 20,
                         ),
                         tooltip: 'Decline'.tr(context),
@@ -706,13 +717,13 @@ class _GuestScreenState extends State<GuestScreen> {
     } else {
       if (label == 'FRIENDS') {
         bgColor = const Color(0xFFEEF2FF);
-        textColor = const Color(0xFF4F46E5);
+        textColor = const Color(0xFF7C3AF5);
       } else if (label == 'COLLEAGUE') {
         bgColor = const Color(0xFFFDF2F8);
         textColor = const Color(0xFFDB2777);
       } else if (label == 'FAMILY') {
         bgColor = const Color(0xFFECFEFF);
-        textColor = const Color(0xFF0891B2);
+        textColor = const Color(0xFF9333EA);
       } else if (label == 'VIP') {
         bgColor = const Color(0xFFFFFBEB);
         textColor = const Color(0xFFD97706);

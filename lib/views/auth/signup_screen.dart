@@ -207,7 +207,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           title: 'Organizer',
                           icon: Icons.event_note,
                           iconColor: const Color(0xFF5A66E8),
-                          iconBgColor: const Color(0xFF282C50),
+                          iconBgColor: const Color(0xFF2D1B4E),
                           isSelected:
                               _viewModel.selectedRole == UserRole.organizer,
                           onTap: () => _viewModel.setRole(UserRole.organizer),
@@ -358,7 +358,7 @@ class _SignupScreenState extends State<SignupScreen> {
             prefixIcon: Icon(icon, color: const Color(0xFF8B92A5)),
             suffixIcon: suffixIcon,
             filled: true,
-            fillColor: const Color(0xFF1E2235),
+            fillColor: const Color(0xFF1A0B2E),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),
               borderSide: BorderSide.none,
@@ -395,7 +395,7 @@ class _RoleCard extends StatelessWidget {
       child: Container(
         height: 110,
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF1C2039) : const Color(0xFF1E2235),
+          color: isSelected ? const Color(0xFF3D2963) : const Color(0xFF1A0B2E),
           borderRadius: BorderRadius.circular(16),
           border: isSelected
               ? Border.all(color: const Color(0xFF5A66E8), width: 1.5)

@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:eventflow/ utils/theme_utils.dart';
 import 'package:eventflow/ utils/app_translations.dart';
+import 'package:eventflow/ utils/app_colors.dart';
 import '../../models/vendor_model.dart';
 import '../../services/firestore_service.dart';
+import '../../ utils/create_form_feedback.dart';
+import '../../ utils/create_form_save.dart';
 
 class AddVendorScreen extends StatefulWidget {
   final VendorModel? vendor;
@@ -60,6 +63,8 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
       _dateController.text = widget.vendor!.eventDate ?? '';
       _notesController.text = widget.vendor!.notes ?? '';
       _selectedPaymentStatus = widget.vendor!.paymentStatus ?? 'Unpaid';
+    } else {
+      _dateController.text = DateFormat('MMM d, yyyy').format(DateTime.now());
     }
   }
 
@@ -71,7 +76,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
       _phoneController.clear();
       _costController.clear();
       _budgetController.clear();
-      _dateController.clear();
+      _dateController.text = DateFormat('MMM d, yyyy').format(DateTime.now());
       _notesController.clear();
       _selectedCategory = 'Catering';
       _selectedStatus = 'Inquiry';
@@ -91,7 +96,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
             colorScheme: const ColorScheme.light(
               primary: Color(0xFF7C3AF5),
               onPrimary: Colors.white,
-              onSurface: Colors.black,
+              onSurface: const Color(0xFF3B0764),
             ),
           ),
           child: child!,
@@ -106,102 +111,74 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
     }
   }
 
-  void _saveVendor() async {
-    if (!_formKey.currentState!.validate()) return;
-    setState(() {
-      _isLoading = true;
-    });
-    try {
-      final String dbStatus;
-      if (_selectedStatus == 'Contacted') {
-        dbStatus = 'contacted';
-      } else if (_selectedStatus == 'Booked') {
-        dbStatus = 'confirmed';
-      } else {
-        dbStatus = 'inquiry';
-      }
+  Future<void> _saveVendor() async {
+    if (_isLoading || !_formKey.currentState!.validate()) return;
 
-      String costText = _costController.text.trim();
-      if (costText.isNotEmpty && !costText.startsWith('\$')) {
-        // Try parsing to format with commas
-        final double? amt = double.tryParse(costText);
-        if (amt != null) {
-          costText =
-              '\$${amt.toStringAsFixed(2).replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},')}';
+    final isEdit = widget.vendor != null;
+
+    await completeCreateFormSave(
+      context,
+      setLoading: (loading) => setState(() => _isLoading = loading),
+      successMessage: isEdit
+          ? CreateFormMessages.vendorUpdated
+          : CreateFormMessages.vendorAdded,
+      save: () async {
+        final String dbStatus;
+        if (_selectedStatus == 'Contacted') {
+          dbStatus = 'contacted';
+        } else if (_selectedStatus == 'Booked') {
+          dbStatus = 'confirmed';
         } else {
-          costText = '\$$costText';
+          dbStatus = 'inquiry';
         }
-      }
 
-      final vendor = VendorModel(
-        id: widget.vendor?.id ?? '',
-        name: _nameController.text.trim(),
-        category: _selectedCategory,
-        status: dbStatus,
-        detailText: costText.isNotEmpty ? costText : 'Awaiting Quote',
-        contactName: _contactController.text.trim().isNotEmpty
-            ? _contactController.text.trim()
-            : null,
-        email: _emailController.text.trim().isNotEmpty
-            ? _emailController.text.trim()
-            : null,
-        phone: _phoneController.text.trim().isNotEmpty
-            ? _phoneController.text.trim()
-            : null,
-        estimatedBudget: double.tryParse(_budgetController.text.trim()),
-        eventDate: _dateController.text.trim().isNotEmpty
-            ? _dateController.text.trim()
-            : null,
-        paymentStatus: _selectedPaymentStatus,
-        notes: _notesController.text.trim().isNotEmpty
-            ? _notesController.text.trim()
-            : null,
-      );
+        String costText = _costController.text.trim();
+        if (costText.isNotEmpty && !costText.startsWith('\$')) {
+          final double? amt = double.tryParse(costText);
+          if (amt != null) {
+            costText =
+                '\$${amt.toStringAsFixed(2).replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},')}';
+          } else {
+            costText = '\$$costText';
+          }
+        }
 
-      if (widget.vendor != null) {
-        await FirestoreService().updateVendor(
-          widget.vendor!.id,
-          vendor.toJson(),
+        final vendor = VendorModel(
+          id: widget.vendor?.id ?? '',
+          name: _nameController.text.trim(),
+          category: _selectedCategory,
+          status: dbStatus,
+          detailText: costText.isNotEmpty ? costText : 'Awaiting Quote',
+          contactName: _contactController.text.trim().isNotEmpty
+              ? _contactController.text.trim()
+              : null,
+          email: _emailController.text.trim().isNotEmpty
+              ? _emailController.text.trim()
+              : null,
+          phone: _phoneController.text.trim().isNotEmpty
+              ? _phoneController.text.trim()
+              : null,
+          estimatedBudget: double.tryParse(_budgetController.text.trim()),
+          eventDate: _dateController.text.trim().isNotEmpty
+              ? _dateController.text.trim()
+              : null,
+          paymentStatus: _selectedPaymentStatus,
+          notes: _notesController.text.trim().isNotEmpty
+              ? _notesController.text.trim()
+              : null,
         );
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('Vendor Updated Successfully!'.tr(context)),
-              backgroundColor: Colors.green,
-            ),
-          );
-        }
-      } else {
-        await FirestoreService().addVendor(vendor);
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('Vendor Added Successfully!'.tr(context)),
-              backgroundColor: Colors.green,
-            ),
-          );
-        }
-      }
 
-      if (mounted) {
-        Navigator.pop(context);
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Failed to save vendor: $e'.tr(context)),
-            backgroundColor: Colors.red,
-          ),
-        );
-      }
-    } finally {
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-      }
-    }
+        if (isEdit) {
+          await FirestoreService().updateVendor(
+            widget.vendor!.id,
+            vendor.toJson(),
+          );
+        } else {
+          final eventId = FirestoreService.cachedActiveEventId;
+          await FirestoreService().addVendor(vendor, eventId: eventId);
+        }
+      },
+    );
   }
 
   @override
@@ -237,7 +214,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
         title: Text(
           (isEditing ? 'Edit Vendor' : 'Add New Vendor').tr(context),
           style: const TextStyle(
-            color: Color(0xFF1E293B),
+            color: Color(0xFF4C1D95),
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -250,7 +227,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
               child: Text(
                 'Reset'.tr(context),
                 style: const TextStyle(
-                  color: Color(0xFF6366F1),
+                  color: Color(0xFF9333EA),
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
@@ -279,9 +256,9 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
                     borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(
-                          context.isDarkMode ? 0.2 : 0.02,
-                        ),
+                        color: Color(
+                          0xFF7C3AF5,
+                        ).withOpacity(context.isDarkMode ? 0.2 : 0.02),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),
@@ -295,7 +272,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
                         style: const TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF64748B),
+                          color: Color(0xFF7C3AED),
                           letterSpacing: 1.0,
                         ),
                       ),
@@ -304,7 +281,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
                         controller: _nameController,
                         hintText: 'e.g. Acme Catering Co.',
                         icon: Icons.storefront,
-                        iconColor: const Color(0xFF6366F1),
+                        iconColor: const Color(0xFF9333EA),
                         iconBgColor: const Color(0xFFEEF2FF),
                         validator: (val) {
                           if (val == null || val.isEmpty) {
@@ -319,7 +296,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
                         style: const TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF64748B),
+                          color: Color(0xFF7C3AED),
                           letterSpacing: 1.0,
                         ),
                       ),
@@ -399,9 +376,9 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
                     borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(
-                          context.isDarkMode ? 0.2 : 0.02,
-                        ),
+                        color: Color(
+                          0xFF7C3AF5,
+                        ).withOpacity(context.isDarkMode ? 0.2 : 0.02),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),
@@ -444,7 +421,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
 
                 _buildSectionHeader(
                   'LOGISTICS'.tr(context),
-                  const Color(0xFF3B82F6),
+                  const Color(0xFF7C3AF5),
                 ),
                 const SizedBox(height: 16),
                 Container(
@@ -454,9 +431,9 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
                     borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(
-                          context.isDarkMode ? 0.2 : 0.02,
-                        ),
+                        color: Color(
+                          0xFF7C3AF5,
+                        ).withOpacity(context.isDarkMode ? 0.2 : 0.02),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),
@@ -492,7 +469,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
                                   style: const TextStyle(
                                     fontSize: 10,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFF64748B),
+                                    color: Color(0xFF7C3AED),
                                     letterSpacing: 1.0,
                                   ),
                                 ),
@@ -531,12 +508,12 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
                       //       width: 56,
                       //       height: 56,
                       //       decoration: const BoxDecoration(
-                      //         color: Color(0xFFEFF6FF),
+                      //         color: Color(0xFFF3E8FF),
                       //         shape: BoxShape.circle,
                       //       ),
                       //       child: const Icon(
                       //         Icons.account_balance_wallet_outlined,
-                      //         color: Color(0xFF3B82F6),
+                      //         color: Color(0xFF7C3AF5),
                       //         size: 28,
                       //       ),
                       //     ),
@@ -550,7 +527,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
                       //             style: const TextStyle(
                       //               fontSize: 10,
                       //               fontWeight: FontWeight.bold,
-                      //               color: Color(0xFF64748B),
+                      //               color: Color(0xFF7C3AED),
                       //               letterSpacing: 1.0,
                       //             ),
                       //           ),
@@ -603,11 +580,11 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'EVENT DATE'.tr(context),
+                                    'DATE'.tr(context),
                                     style: const TextStyle(
                                       fontSize: 10,
                                       fontWeight: FontWeight.bold,
-                                      color: Color(0xFF64748B),
+                                      color: Color(0xFF7C3AED),
                                       letterSpacing: 1.0,
                                     ),
                                   ),
@@ -643,7 +620,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
                         style: const TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF64748B),
+                          color: Color(0xFF7C3AED),
                           letterSpacing: 1.0,
                         ),
                       ),
@@ -660,7 +637,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
                           Expanded(
                             child: _buildStatusChip(
                               'Contacted',
-                              const Color(0xFF3B82F6),
+                              const Color(0xFF7C3AF5),
                             ),
                           ),
                           const SizedBox(width: 10),
@@ -680,7 +657,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
                         style: const TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF64748B),
+                          color: Color(0xFF7C3AED),
                           letterSpacing: 1.0,
                         ),
                       ),
@@ -726,9 +703,9 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
                     borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(
-                          context.isDarkMode ? 0.2 : 0.02,
-                        ),
+                        color: Color(
+                          0xFF7C3AF5,
+                        ).withOpacity(context.isDarkMode ? 0.2 : 0.02),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),
@@ -741,7 +718,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
                     decoration: InputDecoration(
                       hintText: 'Enter notes, e.g. "Need vegan menu options"'
                           .tr(context),
-                      hintStyle: const TextStyle(color: Color(0xFF94A3B8)),
+                      hintStyle: const TextStyle(color: Color(0xFFA78BFA)),
                       border: InputBorder.none,
                     ),
                   ),
@@ -813,7 +790,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
           style: const TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w800,
-            color: Color(0xFF64748B),
+            color: Color(0xFF7C3AED),
             letterSpacing: 1.0,
           ),
         ),
@@ -835,7 +812,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
           color: isSelected ? const Color(0xFFEEF2FF) : context.bgColor,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? const Color(0xFF6366F1) : Colors.transparent,
+            color: isSelected ? const Color(0xFF9333EA) : Colors.transparent,
             width: 1.5,
           ),
         ),
@@ -846,7 +823,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
             Icon(
               icon,
               color: isSelected
-                  ? const Color(0xFF6366F1)
+                  ? const Color(0xFF9333EA)
                   : context.subtitleColor,
               size: 24,
             ),
@@ -856,7 +833,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: isSelected
-                    ? const Color(0xFF6366F1)
+                    ? const Color(0xFF9333EA)
                     : context.subtitleColor,
                 fontSize: 10,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
@@ -891,7 +868,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
         style: TextStyle(fontSize: 14, color: context.textColor),
         decoration: InputDecoration(
           hintText: hintText,
-          hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 14),
+          hintStyle: const TextStyle(color: Color(0xFFA78BFA), fontSize: 14),
           prefixIcon: Padding(
             padding: const EdgeInsets.all(12.0),
             child: Container(
@@ -937,7 +914,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
           color: isSelected ? const Color(0xFFEEF2FF) : context.bgColor,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? const Color(0xFF6366F1) : Colors.transparent,
+            color: isSelected ? const Color(0xFF9333EA) : Colors.transparent,
             width: 1.5,
           ),
         ),
@@ -947,7 +924,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
             Icon(
               icon,
               color: isSelected
-                  ? const Color(0xFF6366F1)
+                  ? const Color(0xFF9333EA)
                   : context.subtitleColor,
               size: 24,
             ),
@@ -957,7 +934,7 @@ class _AddVendorScreenState extends State<AddVendorScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: isSelected
-                    ? const Color(0xFF6366F1)
+                    ? const Color(0xFF9333EA)
                     : context.subtitleColor,
                 fontSize: 10,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,

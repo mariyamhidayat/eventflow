@@ -2,8 +2,10 @@ import 'package:eventflow/views/auth/signup_screen.dart';
 import 'package:flutter/material.dart';
 import '../../ utils/theme_utils.dart';
 import '../../ utils/app_translations.dart';
+import '../../ utils/app_colors.dart';
 import 'package:provider/provider.dart';
 import '../../view_models/auth_viewmodel.dart';
+import 'forgot_password_email_view.dart';
 import '../../navigation/main_navigation.dart';
 import '../../navigation/nav_controller.dart';
 import '../../MV/settings_controller.dart';
@@ -69,120 +71,16 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  void _showSuccess(String message) {
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message), backgroundColor: Colors.green),
-    );
-  }
-
   Future<void> _handleForgotPassword() async {
     FocusScope.of(context).unfocus();
-    await _showForgotPasswordDialog(initialEmail: _emailController.text.trim());
-  }
-
-  Future<void> _showForgotPasswordDialog({String initialEmail = ''}) async {
-    final dialogEmailController = TextEditingController(text: initialEmail);
-    bool sending = false;
-
-    try {
-      await showDialog<void>(
-        context: context,
-        barrierDismissible: !sending,
-        builder: (dialogContext) {
-          return StatefulBuilder(
-            builder: (dialogContext, setDialogState) {
-              Future<void> sendResetLink() async {
-                final email = dialogEmailController.text.trim();
-                if (email.isEmpty) {
-                  _showError('Please enter your email address.'.tr(context));
-                  return;
-                }
-                setDialogState(() => sending = true);
-                await _viewModel.sendPasswordResetEmail(
-                  email,
-                  () {
-                    if (dialogContext.mounted) {
-                      Navigator.pop(dialogContext);
-                    }
-                    if (mounted) {
-                      _showSuccess(
-                        'Password reset link sent. Check your email.'
-                            .tr(context),
-                      );
-                    }
-                  },
-                  (message) {
-                    if (dialogContext.mounted) {
-                      setDialogState(() => sending = false);
-                    }
-                    _showError(message);
-                  },
-                );
-              }
-
-              return AlertDialog(
-                title: Text('Reset Password'.tr(context)),
-                content: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Enter your account email to receive a reset link.'
-                          .tr(context),
-                      style: const TextStyle(
-                        color: Color(0xFF64748B),
-                        fontSize: 14,
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    TextField(
-                      controller: dialogEmailController,
-                      enabled: !sending,
-                      keyboardType: TextInputType.emailAddress,
-                      autofocus: true,
-                      decoration: InputDecoration(
-                        hintText: 'hello@example.com',
-                        prefixIcon: const Icon(Icons.email_outlined),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                actions: [
-                  TextButton(
-                    onPressed: sending
-                        ? null
-                        : () => Navigator.pop(dialogContext),
-                    child: Text('Cancel'.tr(context)),
-                  ),
-                  TextButton(
-                    onPressed: sending ? null : sendResetLink,
-                    child: sending
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : Text(
-                            'Send Link'.tr(context),
-                            style: const TextStyle(
-                              color: Color(0xFF7C3AF5),
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                  ),
-                ],
-              );
-            },
-          );
-        },
-      );
-    } finally {
-      dialogEmailController.dispose();
-    }
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ForgotPasswordEmailView(
+          initialEmail: _emailController.text.trim(),
+        ),
+      ),
+    );
   }
 
   @override
@@ -266,7 +164,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             borderRadius: BorderRadius.circular(32),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(
+                                color: Color(0xFF7C3AF5).withOpacity(
                                   context.isDarkMode ? 0.2 : 0.05,
                                 ),
                                 blurRadius: 20,
@@ -536,7 +434,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                                 Text(
                                                   'G'.tr(context),
                                                   style: TextStyle(
-                                                    color: Colors.blue,
+                                                    color: AppColors.primary,
                                                     fontWeight: FontWeight.bold,
                                                     fontSize: 24,
                                                   ),

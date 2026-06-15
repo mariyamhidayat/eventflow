@@ -1,0 +1,13 @@
+{
+  "name": "eventflow-functions",
+  "description": "EventFlow Cloud Functions for password reset OTP",
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "firebase-admin": "^12.7.0",
+    "firebase-functions": "^5.1.1"
+  },
+  "private": true
+}

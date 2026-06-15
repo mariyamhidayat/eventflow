@@ -2,9 +2,12 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import '../../ utils/theme_utils.dart';
 import '../../ utils/app_translations.dart';
+import '../../ utils/app_colors.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../models/budget_item_model.dart';
 import '../../services/firestore_service.dart';
+import '../../ utils/create_form_feedback.dart';
+import '../../ utils/create_form_save.dart';
 
 class AddExpenseScreen extends StatefulWidget {
   const AddExpenseScreen({super.key});
@@ -36,54 +39,39 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     }
   }
 
-  void _saveExpense() async {
-    if (!_formKey.currentState!.validate()) return;
+  Future<void> _saveExpense() async {
+    if (_isLoading || !_formKey.currentState!.validate()) return;
 
-    setState(() {
-      _isLoading = true;
-    });
+    await completeCreateFormSave(
+      context,
+      setLoading: (loading) => setState(() => _isLoading = loading),
+      successMessage: CreateFormMessages.budgetEntryAdded,
+      save: () async {
+        final amount =
+            double.tryParse(_amountController.text.replaceAll(',', '')) ?? 0.0;
 
-    try {
-      double amount =
-          double.tryParse(_amountController.text.replaceAll(',', '')) ?? 0.0;
+        String dbCategory = 'MISC';
+        if (_selectedCategory == 'Catering') {
+          dbCategory = 'CATERING';
+        } else if (_selectedCategory == 'Venue') {
+          dbCategory = 'VENUE';
+        } else if (_selectedCategory == 'Decor') {
+          dbCategory = 'DECORATION';
+        }
 
-      String dbCategory = 'MISC';
-      if (_selectedCategory == 'Catering')
-        dbCategory = 'CATERING';
-      else if (_selectedCategory == 'Venue')
-        dbCategory = 'VENUE';
-      else if (_selectedCategory == 'Decor')
-        dbCategory = 'DECORATION';
-      else
-        dbCategory = 'MISC';
-
-      final expense = BudgetItemModel(
-        id: '',
-        category: dbCategory,
-        title: _nameController.text.trim(),
-        subtitle: _notesController.text.trim(),
-        amount: amount,
-        status: _selectedStatus,
-      );
-
-      await FirestoreService().addBudgetItem(expense);
-
-      if (mounted) {
-        Navigator.pop(context);
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to save expense: $e'.tr(context))),
+        final expense = BudgetItemModel(
+          id: '',
+          category: dbCategory,
+          title: _nameController.text.trim(),
+          subtitle: _notesController.text.trim(),
+          amount: amount,
+          status: _selectedStatus,
         );
-      }
-    } finally {
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-      }
-    }
+
+        final eventId = FirestoreService.cachedActiveEventId;
+        await FirestoreService().addBudgetItem(expense, eventId: eventId);
+      },
+    );
   }
 
   @override
@@ -114,7 +102,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                 ),
                 child: const Icon(
                   Icons.arrow_back,
-                  color: Color(0xFF6366F1),
+                  color: Color(0xFF9333EA),
                   size: 20,
                 ),
               ),
@@ -124,7 +112,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
         title: Text(
           'Add Expense'.tr(context),
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: Color(0xFF3B0764),
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -146,11 +134,11 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                     horizontal: 24,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF6366F1),
+                    color: const Color(0xFF9333EA),
                     borderRadius: BorderRadius.circular(24),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.blue.withOpacity(0.02),
+                        color: AppColors.primary.withOpacity(0.02),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),
@@ -178,7 +166,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                             style: TextStyle(
                               fontSize: 36,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF6366F1), // Indigo/Purple
+                              color: Color(0xFF9333EA), // Indigo/Purple
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -224,7 +212,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF0F172A),
+                    color: Color(0xFF3B0764),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -232,7 +220,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                   controller: _nameController,
                   decoration: InputDecoration(
                     hintText: 'e.g., Wedding Cake',
-                    hintStyle: const TextStyle(color: Color(0xFF94A3B8)),
+                    hintStyle: const TextStyle(color: Color(0xFFA78BFA)),
                     filled: true,
                     fillColor: context.cardColor,
                     border: OutlineInputBorder(
@@ -245,7 +233,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
-                      borderSide: const BorderSide(color: Color(0xFF6366F1)),
+                      borderSide: const BorderSide(color: Color(0xFF9333EA)),
                     ),
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 16,
@@ -269,7 +257,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF0F172A),
+                        color: Color(0xFF3B0764),
                       ),
                     ),
                     if (!_showAllCategories)
@@ -284,7 +272,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
-                            color: const Color(0xFF6366F1),
+                            color: const Color(0xFF9333EA),
                           ),
                         ),
                       ),
@@ -300,7 +288,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
-                            color: const Color(0xFF6366F1),
+                            color: const Color(0xFF9333EA),
                           ),
                         ),
                       ),
@@ -345,7 +333,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF0F172A),
+                    color: Color(0xFF3B0764),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -372,7 +360,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF0F172A),
+                    color: Color(0xFF3B0764),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -381,7 +369,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                   maxLines: 4,
                   decoration: InputDecoration(
                     hintText: 'Add additional details about this expense...',
-                    hintStyle: const TextStyle(color: Color(0xFF94A3B8)),
+                    hintStyle: const TextStyle(color: Color(0xFFA78BFA)),
                     filled: true,
                     fillColor: context.cardColor,
                     border: OutlineInputBorder(
@@ -394,7 +382,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
-                      borderSide: const BorderSide(color: Color(0xFF6366F1)),
+                      borderSide: const BorderSide(color: Color(0xFF9333EA)),
                     ),
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 16,
@@ -431,7 +419,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                           Text(
                             'Image Attached'.tr(context),
                             style: TextStyle(
-                              color: const Color(0xFF6366F1),
+                              color: const Color(0xFF9333EA),
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
                             ),
@@ -439,14 +427,14 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                         ] else ...[
                           const Icon(
                             Icons.upload_file,
-                            color: Color(0xFF6366F1),
+                            color: Color(0xFF9333EA),
                             size: 28,
                           ),
                           const SizedBox(height: 8),
                           Text(
                             'Attach Receipt Image'.tr(context),
                             style: TextStyle(
-                              color: Color(0xFF6366F1),
+                              color: Color(0xFF9333EA),
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
                             ),
@@ -472,7 +460,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
               onPressed: _isLoading ? null : _saveExpense,
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(
-                  0xFF6B46FF,
+                  0xFF7C3AF5,
                 ), // Budget Screen Purple
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
@@ -519,7 +507,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
             height: 64,
             decoration: BoxDecoration(
               color: isSelected
-                  ? const Color(0xFF6366F1)
+                  ? const Color(0xFF9333EA)
                   : context.cardColor, // Indigo if selected
               borderRadius: BorderRadius.circular(20),
               border: isSelected
@@ -528,7 +516,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
               boxShadow: isSelected
                   ? [
                       BoxShadow(
-                        color: const Color(0xFF6366F1).withOpacity(0.3),
+                        color: const Color(0xFF9333EA).withOpacity(0.3),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),
@@ -567,7 +555,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
           color: isSelected
-              ? const Color(0xFF6366F1)
+              ? const Color(0xFF9333EA)
               : Colors.transparent, // Indigo if selected
           borderRadius: BorderRadius.circular(12),
         ),

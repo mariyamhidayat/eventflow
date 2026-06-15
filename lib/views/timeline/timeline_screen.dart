@@ -9,6 +9,7 @@ import '../../models/timeline_item_model.dart';
 import '../../models/event_model.dart';
 import '../../services/firestore_service.dart';
 import 'add_timeline_item_view.dart';
+import '../../ utils/create_form_feedback.dart';
 import '../../widgets/location_display_text.dart';
 
 class TimelineScreen extends StatefulWidget {
@@ -96,7 +97,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
                     return Center(
                       child: Text(
                         'No events scheduled for today.'.tr(context),
-                        style: TextStyle(color: Color(0xFF94A3B8)),
+                        style: TextStyle(color: Color(0xFFA78BFA)),
                       ),
                     );
                   }
@@ -120,14 +121,11 @@ class _TimelineScreenState extends State<TimelineScreen> {
           width: 56,
           height: 56,
           child: FloatingActionButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const AddTimelineItemScreen(),
-                ),
-              );
-            },
+            heroTag: 'fab-timeline',
+            onPressed: () => openCreateFormAndShowSuccess(
+              context,
+              const AddTimelineItemScreen(),
+            ),
             backgroundColor: const Color(0xFF7C3AF5),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
@@ -165,7 +163,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
               style: TextStyle(
                 fontSize: 32,
                 fontWeight: FontWeight.w900,
-                color: Color(0xFF0F172A),
+                color: Color(0xFF3B0764),
                 letterSpacing: -0.5,
               ),
             ),
@@ -180,7 +178,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(
+                    color: Color(0xFF7C3AF5).withOpacity(
                       context.isDarkMode ? 0.2 : 0.02,
                     ),
                     blurRadius: 10,
@@ -190,7 +188,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
               ),
               child: const Icon(
                 Icons.calendar_today,
-                color: Color(0xFF0F172A),
+                color: Color(0xFF3B0764),
                 size: 24,
               ),
             ),
@@ -220,7 +218,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
             borderRadius: BorderRadius.circular(24),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(
+                color: Color(0xFF7C3AF5).withOpacity(
                   context.isDarkMode ? 0.2 : 0.02,
                 ),
                 blurRadius: 10,
@@ -242,7 +240,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
                 },
                 child: const Icon(
                   Icons.chevron_left,
-                  color: Color(0xFF94A3B8),
+                  color: Color(0xFFA78BFA),
                   size: 28,
                 ),
               ),
@@ -270,7 +268,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
                       style: const TextStyle(
-                        color: Color(0xFF0F172A),
+                        color: Color(0xFF3B0764),
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
@@ -290,7 +288,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
                 },
                 child: const Icon(
                   Icons.chevron_right,
-                  color: Color(0xFF94A3B8),
+                  color: Color(0xFFA78BFA),
                   size: 28,
                 ),
               ),
@@ -320,7 +318,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
                   Text(
                     item.time,
                     style: const TextStyle(
-                      color: Color(0xFF0F172A),
+                      color: Color(0xFF3B0764),
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
@@ -328,7 +326,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
                   Text(
                     item.amPm,
                     style: const TextStyle(
-                      color: Color(0xFF94A3B8),
+                      color: Color(0xFFA78BFA),
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
                     ),
@@ -435,17 +433,31 @@ class _TimelineScreenState extends State<TimelineScreen> {
               ),
             ),
             const SizedBox(height: 8),
+            if (item.description != null && item.description!.isNotEmpty) ...[
+              Text(
+                item.description!,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: context.cardColor.withOpacity(0.95),
+                  fontSize: 15,
+                  height: 1.4,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              const SizedBox(height: 8),
+            ],
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(icon, color: context.cardColor.withOpacity(0.8), size: 16),
-                const SizedBox(width: 8),
+                Icon(icon, color: context.cardColor.withOpacity(0.7), size: 14),
+                const SizedBox(width: 6),
                 Expanded(
                   child: LocationDisplayText(
                     location: item.location,
                     style: TextStyle(
-                      color: context.cardColor.withOpacity(0.8),
-                      fontSize: 14,
+                      color: context.cardColor.withOpacity(0.75),
+                      fontSize: 12,
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -464,7 +476,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(context.isDarkMode ? 0.2 : 0.02),
+            color: Color(0xFF7C3AF5).withOpacity(context.isDarkMode ? 0.2 : 0.02),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -511,7 +523,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              color: Color(0xFF0F172A),
+                              color: Color(0xFF3B0764),
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                             ),
@@ -545,17 +557,32 @@ class _TimelineScreenState extends State<TimelineScreen> {
                       ],
                     ),
                     const SizedBox(height: 8),
+                    if (item.description != null &&
+                        item.description!.isNotEmpty) ...[
+                      Text(
+                        item.description!,
+                        maxLines: 4,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Color(0xFF3B0764),
+                          fontSize: 15,
+                          height: 1.4,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                    ],
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(icon, color: context.subtitleColor, size: 16),
-                        const SizedBox(width: 8),
+                        Icon(icon, color: context.subtitleColor, size: 14),
+                        const SizedBox(width: 6),
                         Expanded(
                           child: LocationDisplayText(
                             location: item.location,
                             style: const TextStyle(
-                              color: Color(0xFF64748B),
-                              fontSize: 14,
+                              color: Color(0xFF7C3AED),
+                              fontSize: 12,
                             ),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -563,27 +590,6 @@ class _TimelineScreenState extends State<TimelineScreen> {
                         ),
                       ],
                     ),
-                    if (item.description != null &&
-                        item.description!.isNotEmpty) ...[
-                      const SizedBox(height: 12),
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: context.bgColor,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Text(
-                          item.description!,
-                          maxLines: 4,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Color(0xFF64748B),
-                            fontSize: 13,
-                            height: 1.4,
-                          ),
-                        ),
-                      ),
-                    ],
                   ],
                 ),
               ),
@@ -606,7 +612,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
       case 'keynote':
         return const Color(0xFFF43F5E); // Red
       case 'networking':
-        return const Color(0xFF06B6D4); // Teal
+        return const Color(0xFF9333EA); // Teal
       case 'registration':
       default:
         return const Color(0xFFCBD5E1); // Grey

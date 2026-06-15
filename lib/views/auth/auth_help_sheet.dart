@@ -37,7 +37,7 @@ Future<void> showAuthHelpSheet(
                 style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF0F172A),
+                  color: Color(0xFF3B0764),
                 ),
               ),
               const SizedBox(height: 8),
@@ -47,7 +47,7 @@ Future<void> showAuthHelpSheet(
                     : 'Tips for signing in to EventFlow.'.tr(context),
                 style: const TextStyle(
                   fontSize: 14,
-                  color: Color(0xFF64748B),
+                  color: Color(0xFF7C3AED),
                   height: 1.4,
                 ),
               ),
@@ -176,7 +176,7 @@ class _HelpTile extends StatelessWidget {
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 15,
-                          color: Color(0xFF0F172A),
+                          color: Color(0xFF3B0764),
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -184,7 +184,7 @@ class _HelpTile extends StatelessWidget {
                         subtitle,
                         style: const TextStyle(
                           fontSize: 13,
-                          color: Color(0xFF64748B),
+                          color: Color(0xFF7C3AED),
                         ),
                       ),
                     ],
@@ -193,7 +193,7 @@ class _HelpTile extends StatelessWidget {
                 if (onTap != null)
                   const Icon(
                     Icons.chevron_right,
-                    color: Color(0xFF94A3B8),
+                    color: Color(0xFFA78BFA),
                   ),
               ],
             ),

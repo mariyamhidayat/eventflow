@@ -6,6 +6,8 @@ class EventModel {
   final int totalGuests;
   final double budget;
   final String invitationMessage;
+  final String venueId;
+  final String venueName;
 
   EventModel({
     required this.id,
@@ -15,6 +17,8 @@ class EventModel {
     required this.totalGuests,
     required this.budget,
     this.invitationMessage = '',
+    this.venueId = '',
+    this.venueName = '',
   });
 
   factory EventModel.fromJson(Map<String, dynamic> json, String id) {
@@ -26,6 +30,8 @@ class EventModel {
       totalGuests: json['totalGuests'] ?? 0,
       budget: (json['budget'] ?? 0).toDouble(),
       invitationMessage: json['invitationMessage'] ?? '',
+      venueId: json['venueId'] ?? '',
+      venueName: json['venueName'] ?? '',
     );
   }
 
@@ -37,6 +43,8 @@ class EventModel {
       'totalGuests': totalGuests,
       'budget': budget,
       'invitationMessage': invitationMessage,
+      if (venueId.isNotEmpty) 'venueId': venueId,
+      if (venueName.isNotEmpty) 'venueName': venueName,
     };
   }
 }

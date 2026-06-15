@@ -53,7 +53,52 @@ class VenueItemModel {
 
   String get chatNumber => whatsapp.isNotEmpty ? whatsapp : phone;
 
+  /// Merges two venue snapshots so every non-empty field from either is kept.
+  VenueItemModel combineWith(VenueItemModel? other) {
+    if (other == null) return this;
+    return mergeWithFallback(other).mergeWithFallback(this);
+  }
+
+  /// Keeps [other]'s values when this instance has empty fields (for edit auto-fill).
+  VenueItemModel mergeWithFallback(VenueItemModel? other) {
+    if (other == null) return this;
+    return VenueItemModel(
+      id: id.isNotEmpty ? id : other.id,
+      title: title.isNotEmpty ? title : other.title,
+      location: location.isNotEmpty ? location : other.location,
+      status: status.isNotEmpty ? status : other.status,
+      notes: notes.isNotEmpty ? notes : other.notes,
+      category: category.isNotEmpty && category != 'VENUE'
+          ? category
+          : (other.category.isNotEmpty ? other.category : category),
+      imageUrl: imageUrl ?? other.imageUrl,
+      rating: rating > 0 ? rating : other.rating,
+      reviewCount: reviewCount > 0 ? reviewCount : other.reviewCount,
+      openStatus: openStatus.isNotEmpty && openStatus != 'Open now'
+          ? openStatus
+          : other.openStatus,
+      phone: phone.isNotEmpty ? phone : other.phone,
+      website: website.isNotEmpty ? website : other.website,
+      whatsapp: whatsapp.isNotEmpty ? whatsapp : other.whatsapp,
+      capacity: capacity > 0 ? capacity : other.capacity,
+      capacityTier: capacityTier.isNotEmpty ? capacityTier : other.capacityTier,
+      price: price > 0 ? price : other.price,
+      latitude: latitude ?? other.latitude,
+      longitude: longitude ?? other.longitude,
+      isFavorite: isFavorite || other.isFavorite,
+    );
+  }
+
   factory VenueItemModel.fromJson(Map<String, dynamic> json, String id) {
+    final phoneValue = json['phone'] ??
+        json['contactNumber'] ??
+        json['contact'] ??
+        json['phoneNumber'] ??
+        '';
+    final whatsappValue = json['whatsapp'] ??
+        json['whatsApp'] ??
+        json['whatsappNumber'] ??
+        '';
     return VenueItemModel(
       id: id,
       title: json['title'] ?? '',
@@ -65,9 +110,9 @@ class VenueItemModel {
       rating: (json['rating'] ?? 0).toDouble(),
       reviewCount: json['reviewCount'] ?? 0,
       openStatus: json['openStatus'] ?? 'Open now',
-      phone: json['phone'] ?? '',
+      phone: phoneValue.toString(),
       website: json['website'] ?? '',
-      whatsapp: json['whatsapp'] ?? '',
+      whatsapp: whatsappValue.toString(),
       capacity: json['capacity'] ?? 0,
       capacityTier: json['capacityTier'] ?? '',
       price: (json['price'] ?? 0).toDouble(),
@@ -102,6 +147,23 @@ class VenueItemModel {
       'longitude': longitude,
       'isFavorite': isFavorite,
     };
+  }
+
+  /// Omits empty optional fields so Firestore merge does not wipe stored values.
+  Map<String, dynamic> toJsonForMerge() {
+    final json = toJson();
+    for (final key in ['phone', 'whatsapp', 'website', 'notes', 'capacityTier']) {
+      final value = json[key];
+      if (value is String && value.isEmpty) {
+        json.remove(key);
+      }
+    }
+    if (json['capacity'] == 0) json.remove('capacity');
+    if (json['price'] == 0 || json['price'] == 0.0) json.remove('price');
+    if (json['latitude'] == null) json.remove('latitude');
+    if (json['longitude'] == null) json.remove('longitude');
+    if (json['imageUrl'] == null) json.remove('imageUrl');
+    return json;
   }
 
   VenueItemModel copyWith({

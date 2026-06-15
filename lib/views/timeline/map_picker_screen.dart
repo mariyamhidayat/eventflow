@@ -95,14 +95,14 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
         title: Text(
           'Pick Location'.tr(context),
           style: const TextStyle(
-            color: Color(0xFF0F172A),
+            color: Color(0xFF3B0764),
             fontWeight: FontWeight.bold,
           ),
         ),
         backgroundColor: context.cardColor,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF0F172A)),
+          icon: const Icon(Icons.arrow_back, color: Color(0xFF3B0764)),
           onPressed: () => Navigator.pop(context),
         ),
       ),
@@ -186,7 +186,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.08),
+            color: Color(0xFF7C3AF5).withValues(alpha: 0.08),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),

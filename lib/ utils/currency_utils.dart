@@ -26,8 +26,5 @@ String formatMoney(
 /// True when text looks like a prefixed money value.
 bool looksLikeMoney(String text) {
   final t = text.trim();
-  return t.startsWith(r'$') ||
-      t.startsWith('€') ||
-      t.startsWith('£') ||
-      t.startsWith('₨');
+  return t.startsWith(r'$') || t.startsWith('₨');
 }

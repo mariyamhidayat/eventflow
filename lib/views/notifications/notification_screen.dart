@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../models/notification_model.dart';
 import '../../models/task_model.dart';
-import '../../models/guest_model.dart';
 import '../../models/vendor_model.dart';
 import '../../services/firestore_service.dart';
 import '../../MV/settings_controller.dart';
@@ -10,8 +9,8 @@ import '../../navigation/bottom_nav.dart';
 import '../../navigation/nav_controller.dart';
 import 'package:eventflow/ utils/theme_utils.dart';
 import 'package:eventflow/ utils/app_translations.dart';
+import 'package:eventflow/ utils/app_colors.dart';
 import 'package:eventflow/ utils/currency_utils.dart';
-import 'pending_rsvp_sheet.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -22,9 +21,6 @@ class NotificationScreen extends StatefulWidget {
 
 class _NotificationScreenState extends State<NotificationScreen> {
   final FirestoreService _firestoreService = FirestoreService();
-  final Set<String> _processingRsvp = {};
-  final Set<String> _optimisticAcceptedGuestIds = {};
-  final Set<String> _optimisticDeclinedGuestIds = {};
 
   @override
   void initState() {
@@ -60,119 +56,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
     }).toList();
   }
 
-  List<GuestModel> _sortedPendingGuests(
-    List<GuestModel> guests,
-    List<AppNotificationModel> notifications,
-  ) {
-    final pending = guests
-        .where((g) => g.status.toLowerCase() == 'pending')
-        .where((g) => !_optimisticAcceptedGuestIds.contains(g.id))
-        .where((g) => !_optimisticDeclinedGuestIds.contains(g.id))
-        .toList();
-
-    final notificationOrder = <String, DateTime>{};
-    for (final notification in notifications) {
-      if (notification.type == 'rsvp_pending') {
-        notificationOrder[notification.guestId] = notification.createdAt;
-      }
-    }
-
-    pending.sort((a, b) {
-      final aTime =
-          notificationOrder[a.id] ?? DateTime.fromMillisecondsSinceEpoch(0);
-      final bTime =
-          notificationOrder[b.id] ?? DateTime.fromMillisecondsSinceEpoch(0);
-      return aTime.compareTo(bTime);
-    });
-
-    return pending;
-  }
-
-  List<AppNotificationModel> _visiblePendingRsvpNotifications(
-    List<AppNotificationModel> notifications,
-    Set<String> featuredGuestIds,
-  ) {
-    return notifications
-        .where((n) => n.type == 'rsvp_pending')
-        .where((n) => featuredGuestIds.contains(n.guestId))
-        .where((n) => !_optimisticAcceptedGuestIds.contains(n.guestId))
-        .where((n) => !_optimisticDeclinedGuestIds.contains(n.guestId))
-        .toList()
-      ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
-  }
-
   void _navigateToTab(int tabIndex) {
     final navController = context.read<NavController>();
     Navigator.pop(context);
     navController.changeTab(tabIndex);
-  }
-
-  Future<void> _handleAccept(AppNotificationModel notification) async {
-    if (_processingRsvp.contains(notification.id)) return;
-
-    setState(() {
-      _processingRsvp.add(notification.id);
-      _optimisticAcceptedGuestIds.add(notification.guestId);
-    });
-
-    try {
-      await _firestoreService.acceptGuestRsvp(
-        notification.guestId,
-        notification.id,
-      );
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('${notification.guestName} ${'accepted'.tr(context)}'),
-            backgroundColor: const Color(0xFF10B981),
-            behavior: SnackBarBehavior.floating,
-            duration: const Duration(seconds: 2),
-          ),
-        );
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          _optimisticAcceptedGuestIds.remove(notification.guestId);
-        });
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${'Failed to accept'.tr(context)}: $e')),
-        );
-      }
-    } finally {
-      if (mounted) {
-        setState(() => _processingRsvp.remove(notification.id));
-      }
-    }
-  }
-
-  Future<void> _handleDecline(AppNotificationModel notification) async {
-    if (_processingRsvp.contains(notification.id)) return;
-
-    setState(() {
-      _processingRsvp.add(notification.id);
-      _optimisticDeclinedGuestIds.add(notification.guestId);
-    });
-
-    try {
-      await _firestoreService.declineGuestRsvp(
-        notification.guestId,
-        notification.id,
-      );
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          _optimisticDeclinedGuestIds.remove(notification.guestId);
-        });
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${'Failed to decline'.tr(context)}: $e')),
-        );
-      }
-    } finally {
-      if (mounted) {
-        setState(() => _processingRsvp.remove(notification.id));
-      }
-    }
   }
 
   @override
@@ -181,7 +68,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
     return Scaffold(
       backgroundColor: context.isDarkMode
-          ? const Color(0xFF121212)
+          ? const Color(0xFF1A0B2E)
           : const Color(0xFFF8FAFC),
       body: SafeArea(
         child: StreamBuilder<List<TaskModel>>(
@@ -190,15 +77,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
             return StreamBuilder<List<AppNotificationModel>>(
               stream: _firestoreService.getNotificationsStream(),
               builder: (context, notifSnap) {
-                return StreamBuilder<List<GuestModel>>(
-                  stream: _firestoreService.getGuestsStream(),
-                  builder: (context, guestSnap) {
-                    return StreamBuilder<List<VendorModel>>(
-                      stream: _firestoreService.getVendorsStream(),
-                      builder: (context, vendorSnap) {
+                return StreamBuilder<List<VendorModel>>(
+                  stream: _firestoreService.getVendorsStream(),
+                  builder: (context, vendorSnap) {
                     final tasks = taskSnap.data ?? [];
                     final notifications = notifSnap.data ?? [];
-                    final guests = guestSnap.data ?? [];
                     final vendors = vendorSnap.data ?? [];
 
                     final pendingTasks = tasks
@@ -214,47 +97,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                             .compareTo(priorityOrder[b.priority] ?? 1);
                       });
 
-                    final rsvpNotifications = settings.rsvpAlerts
-                        ? notifications
-                            .where(
-                              (n) =>
-                                  n.type == 'rsvp_pending' ||
-                                  n.type == 'rsvp_declined',
-                            )
-                            .toList()
-                        : <AppNotificationModel>[];
-
-                    final sortedPendingGuests = _sortedPendingGuests(
-                      guests,
-                      notifications,
-                    );
-                    final featuredGuestIds = sortedPendingGuests
-                        .take(2)
-                        .map((g) => g.id)
-                        .toSet();
-                    final waitlistGuests = sortedPendingGuests.length > 2
-                        ? sortedPendingGuests.skip(2).toList()
-                        : <GuestModel>[];
-
-                    final featuredPendingNotifications =
-                        _visiblePendingRsvpNotifications(
-                      rsvpNotifications,
-                      featuredGuestIds,
-                    );
-
-                    final declinedRsvpNotifications = rsvpNotifications
-                        .where((n) => n.type == 'rsvp_declined')
-                        .where(
-                          (n) => !_optimisticAcceptedGuestIds.contains(n.guestId),
-                        )
-                        .toList();
-
                     final budgetNotifications = notifications
                         .where((n) => n.isBudget)
-                        .toList();
-
-                    final venueNotifications = notifications
-                        .where((n) => n.isVenue)
                         .toList();
 
                     final vendorNotifications = _activeVendorNotifications(
@@ -265,10 +109,6 @@ class _NotificationScreenState extends State<NotificationScreen> {
                     final unreadCount = notifications
                         .where((n) => !n.isRead && !n.isDismissed)
                         .length;
-
-                    final hasRsvpAlerts = featuredPendingNotifications.isNotEmpty ||
-                        declinedRsvpNotifications.isNotEmpty ||
-                        waitlistGuests.isNotEmpty;
 
                     return CustomScrollView(
                       physics: const BouncingScrollPhysics(),
@@ -292,57 +132,6 @@ class _NotificationScreenState extends State<NotificationScreen> {
                             ),
                           ),
                         ],
-                        if (settings.rsvpAlerts) ...[
-                          SliverToBoxAdapter(
-                            child: _buildRsvpHeader(
-                              context,
-                              showClearAll: hasRsvpAlerts,
-                            ),
-                          ),
-                          if (featuredPendingNotifications.isEmpty &&
-                              declinedRsvpNotifications.isEmpty &&
-                              sortedPendingGuests.isEmpty)
-                            SliverToBoxAdapter(
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 24,
-                                  vertical: 12,
-                                ),
-                                child: Text(
-                                  'No RSVP alerts'.tr(context),
-                                  style: TextStyle(
-                                    color: context.subtitleColor,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          SliverList(
-                            delegate: SliverChildBuilderDelegate(
-                              (context, index) {
-                                final notification =
-                                    featuredPendingNotifications[index];
-                                return _buildPendingRsvpCard(notification);
-                              },
-                              childCount: featuredPendingNotifications.length,
-                            ),
-                          ),
-                          SliverList(
-                            delegate: SliverChildBuilderDelegate(
-                              (context, index) => _buildDeclinedRsvpCard(
-                                declinedRsvpNotifications[index],
-                              ),
-                              childCount: declinedRsvpNotifications.length,
-                            ),
-                          ),
-                          if (waitlistGuests.isNotEmpty)
-                            SliverToBoxAdapter(
-                              child: _buildWaitlistCard(
-                                waitlistGuests.length,
-                                waitlistGuests,
-                                rsvpNotifications,
-                              ),
-                            ),
-                        ],
                         if (budgetNotifications.isNotEmpty) ...[
                           SliverToBoxAdapter(
                             child: _buildSectionTitle(
@@ -355,21 +144,6 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                 budgetNotifications[index],
                               ),
                               childCount: budgetNotifications.length,
-                            ),
-                          ),
-                        ],
-                        if (venueNotifications.isNotEmpty) ...[
-                          SliverToBoxAdapter(
-                            child: _buildSectionTitle(
-                              'VENUE REMINDERS'.tr(context),
-                            ),
-                          ),
-                          SliverList(
-                            delegate: SliverChildBuilderDelegate(
-                              (context, index) => _buildVenueCard(
-                                venueNotifications[index],
-                              ),
-                              childCount: venueNotifications.length,
                             ),
                           ),
                         ],
@@ -402,8 +176,6 @@ class _NotificationScreenState extends State<NotificationScreen> {
                         const SliverToBoxAdapter(child: SizedBox(height: 100)),
                       ],
                     );
-                      },
-                    );
                   },
                 );
               },
@@ -433,7 +205,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.06),
+                    color: Color(0xFF7C3AF5).withOpacity(0.06),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
                   ),
@@ -500,38 +272,6 @@ class _NotificationScreenState extends State<NotificationScreen> {
     );
   }
 
-  Widget _buildRsvpHeader(BuildContext context, {required bool showClearAll}) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            'RSVP ALERTS'.tr(context),
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.bold,
-              letterSpacing: 1.2,
-              color: context.subtitleColor,
-            ),
-          ),
-          if (showClearAll)
-            GestureDetector(
-              onTap: () => _firestoreService.clearAllRsvpNotifications(),
-              child: Text(
-                'CLEAR ALL'.tr(context),
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF7C3AF5),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
   Widget _buildTaskCard(TaskModel task) {
     final style = _taskStyle(task);
     final dueLabel = _dueDateLabel(task.dueDate);
@@ -547,7 +287,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(context.isDarkMode ? 0.2 : 0.04),
+              color: Color(0xFF7C3AF5).withOpacity(context.isDarkMode ? 0.2 : 0.04),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
@@ -659,295 +399,6 @@ class _NotificationScreenState extends State<NotificationScreen> {
     );
   }
 
-  Widget _buildPendingRsvpCard(AppNotificationModel notification) {
-    final plusOne = notification.additionalGuests > 0
-        ? ' +${notification.additionalGuests}'
-        : '';
-    final isProcessing = _processingRsvp.contains(notification.id);
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: context.cardColor,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(context.isDarkMode ? 0.2 : 0.04),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Column(
-          children: [
-            Row(
-              children: [
-                CircleAvatar(
-                  radius: 22,
-                  backgroundColor: const Color(0xFFE0F2FE),
-                  child: Text(
-                    _initials(notification.guestName),
-                    style: const TextStyle(
-                      color: Color(0xFF0284C7),
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '${notification.guestName}$plusOne',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: context.textColor,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        '${notification.eventName} • ${_timeAgo(notification.createdAt)}',
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: context.subtitleColor,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                if (!notification.isRead)
-                  Container(
-                    width: 8,
-                    height: 8,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFF10B981),
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 14),
-            Row(
-              children: [
-                Expanded(
-                  child: GestureDetector(
-                    onTap: isProcessing
-                        ? null
-                        : () => _handleAccept(notification),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      decoration: BoxDecoration(
-                        gradient: isProcessing
-                            ? null
-                            : const LinearGradient(
-                                colors: [Color(0xFF7C3AF5), Color(0xFFE3319D)],
-                              ),
-                        color: isProcessing ? const Color(0xFFE2E8F0) : null,
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: Center(
-                        child: isProcessing
-                            ? const SizedBox(
-                                width: 18,
-                                height: 18,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: Color(0xFF7C3AF5),
-                                ),
-                              )
-                            : Text(
-                                'Accept'.tr(context),
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: GestureDetector(
-                    onTap: isProcessing
-                        ? null
-                        : () => _handleDecline(notification),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      decoration: BoxDecoration(
-                        color: context.isDarkMode
-                            ? const Color(0xFF333333)
-                            : const Color(0xFFF1F5F9),
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: Center(
-                        child: Text(
-                          'Decline'.tr(context),
-                          style: TextStyle(
-                            color: context.textColor,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildDeclinedRsvpCard(AppNotificationModel notification) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: context.cardColor,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(context.isDarkMode ? 0.2 : 0.04),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: const Color(0xFFFEE2E2),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Icon(
-                Icons.person_remove,
-                color: Color(0xFFEF4444),
-                size: 20,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  RichText(
-                    text: TextSpan(
-                      style: TextStyle(
-                        fontSize: 15,
-                        color: context.textColor,
-                      ),
-                      children: [
-                        TextSpan(
-                          text: notification.guestName,
-                          style: const TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        TextSpan(text: ' ${'declined'.tr(context)}'),
-                      ],
-                    ),
-                  ),
-                  Text(
-                    '${notification.eventName} • ${_timeAgo(notification.createdAt)}',
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: context.subtitleColor,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            GestureDetector(
-              onTap: () =>
-                  _firestoreService.dismissNotification(notification.id),
-              child: Icon(Icons.close, color: context.subtitleColor, size: 20),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildWaitlistCard(
-    int count,
-    List<GuestModel> pendingGuests,
-    List<AppNotificationModel> notifications,
-  ) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: context.cardColor,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(context.isDarkMode ? 0.2 : 0.04),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: const Color(0xFFF3E8FF),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Icon(
-                Icons.groups,
-                color: Color(0xFF9333EA),
-                size: 20,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                '${'Waitlist'.tr(context)}: $count ${'new requests'.tr(context)}',
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: context.textColor,
-                ),
-              ),
-            ),
-            GestureDetector(
-              onTap: () => PendingRsvpSheet.show(
-                context,
-                pendingGuests: pendingGuests,
-                notifications: notifications,
-              ),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF3E8FF),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text(
-                  'VIEW'.tr(context),
-                  style: const TextStyle(
-                    color: Color(0xFF9333EA),
-                    fontWeight: FontWeight.bold,
-                    fontSize: 12,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   String? _reminderStatusLabel(String message) {
     const separator = ' • ';
     final index = message.lastIndexOf(separator);
@@ -1036,102 +487,10 @@ class _NotificationScreenState extends State<NotificationScreen> {
     );
   }
 
-  Widget _buildVenueCard(AppNotificationModel notification) {
-    final venueId = notification.guestId.replaceFirst('venue_', '');
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: context.cardColor,
-          borderRadius: BorderRadius.circular(20),
-          border: const Border(
-            left: BorderSide(color: Color(0xFF4F46E5), width: 4),
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(context.isDarkMode ? 0.2 : 0.04),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: const Color(0xFFE0E7FF),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Icon(
-                Icons.domain,
-                color: Color(0xFF4F46E5),
-                size: 22,
-              ),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    notification.displayTitle,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: context.textColor,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    notification.displaySubtitle,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: context.subtitleColor,
-                    ),
-                  ),
-                  if (_reminderStatusLabel(notification.message) != null)
-                    _buildReminderStatusChip(
-                      _reminderStatusLabel(notification.message)!,
-                    ),
-                ],
-              ),
-            ),
-            GestureDetector(
-              onTap: venueId.isEmpty
-                  ? null
-                  : () => _firestoreService.confirmVenueItem(venueId),
-              child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF7C3AF5), Color(0xFFE3319D)],
-                  ),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text(
-                  'Confirm'.tr(context),
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 12,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Color _vendorStatusBorderColor(String? status) {
     switch (status) {
       case 'contacted':
-        return const Color(0xFF3B82F6);
+        return const Color(0xFF7C3AF5);
       case 'inquiry':
         return const Color(0xFFFBBF24);
       default:
@@ -1149,18 +508,18 @@ class _NotificationScreenState extends State<NotificationScreen> {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: isInquiry ? const Color(0xFFFFFBEB) : const Color(0xFFEFF6FF),
+        color: isInquiry ? const Color(0xFFFFFBEB) : const Color(0xFFF3E8FF),
         borderRadius: BorderRadius.circular(6),
         border: Border.all(
           color: isInquiry
               ? const Color(0xFFF59E0B).withValues(alpha: 0.35)
-              : const Color(0xFF3B82F6).withValues(alpha: 0.35),
+              : const Color(0xFF7C3AF5).withValues(alpha: 0.35),
         ),
       ),
       child: Text(
         (isInquiry ? 'Inquiry' : 'Contacted').tr(context).toUpperCase(),
         style: TextStyle(
-          color: isInquiry ? const Color(0xFFB45309) : const Color(0xFF2563EB),
+          color: isInquiry ? const Color(0xFFB45309) : const Color(0xFF7C3AF5),
           fontSize: 10,
           fontWeight: FontWeight.w800,
           letterSpacing: 0.4,
@@ -1179,13 +538,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
       margin: const EdgeInsets.only(top: 6),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: isInquiry ? const Color(0xFFFFFBEB) : const Color(0xFFEFF6FF),
+        color: isInquiry ? const Color(0xFFFFFBEB) : const Color(0xFFF3E8FF),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text(
         (isInquiry ? 'Inquiry' : 'Contacted').tr(context),
         style: TextStyle(
-          color: isInquiry ? const Color(0xFFB45309) : const Color(0xFF2563EB),
+          color: isInquiry ? const Color(0xFFB45309) : const Color(0xFF7C3AF5),
           fontSize: 11,
           fontWeight: FontWeight.bold,
         ),
@@ -1207,7 +566,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
           border: Border(left: BorderSide(color: borderColor, width: 4)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(context.isDarkMode ? 0.2 : 0.04),
+              color: Color(0xFF7C3AF5).withOpacity(context.isDarkMode ? 0.2 : 0.04),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
@@ -1219,14 +578,14 @@ class _NotificationScreenState extends State<NotificationScreen> {
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: status == 'contacted'
-                    ? const Color(0xFFEFF6FF)
+                    ? const Color(0xFFF3E8FF)
                     : const Color(0xFFFEF3C7),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Icon(
                 Icons.storefront_outlined,
                 color: status == 'contacted'
-                    ? const Color(0xFF3B82F6)
+                    ? const Color(0xFF7C3AF5)
                     : const Color(0xFFF59E0B),
                 size: 22,
               ),
@@ -1281,7 +640,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
           border: Border(left: BorderSide(color: accentColor, width: 4)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(context.isDarkMode ? 0.2 : 0.04),
+              color: Color(0xFF7C3AF5).withOpacity(context.isDarkMode ? 0.2 : 0.04),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
@@ -1409,7 +768,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(context.isDarkMode ? 0.2 : 0.04),
+              color: Color(0xFF7C3AF5).withOpacity(context.isDarkMode ? 0.2 : 0.04),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
@@ -1426,7 +785,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
               value: settings.busyMode,
               onChanged: settings.toggleBusyMode,
             ),
-            Divider(height: 1, color: context.isDarkMode ? Colors.white12 : Colors.black12),
+            Divider(height: 1, color: context.isDarkMode ? Colors.white12 : AppColors.primary.withValues(alpha: 0.12)),
             _buildSettingToggle(
               icon: Icons.notifications_active_outlined,
               iconColor: const Color(0xFF7C3AF5),
@@ -1566,9 +925,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
       );
     }
     return _TaskStyle(
-      accentColor: const Color(0xFF3B82F6),
-      iconBg: const Color(0xFFEFF6FF),
-      badgeBg: const Color(0xFFEFF6FF),
+      accentColor: const Color(0xFF7C3AF5),
+      iconBg: const Color(0xFFF3E8FF),
+      badgeBg: const Color(0xFFF3E8FF),
       icon: Icons.campaign_outlined,
     );
   }

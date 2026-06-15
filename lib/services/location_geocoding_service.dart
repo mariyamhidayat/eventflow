@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../models/picked_location.dart';
+
 /// Resolves coordinates to human-readable place names (OpenStreetMap Nominatim).
 class LocationGeocodingService {
   LocationGeocodingService._();
@@ -123,4 +125,40 @@ class LocationGeocodingService {
     return parts.join(', ');
   }
 
+  Future<List<GeocodingPlace>> searchPlaces(
+    String query, {
+    String languageCode = 'en',
+  }) async {
+    final trimmed = query.trim();
+    if (trimmed.length < 3) return [];
+
+    try {
+      final uri = Uri.https('nominatim.openstreetmap.org', '/search', {
+        'q': trimmed,
+        'format': 'json',
+        'limit': '6',
+        'accept-language': languageCode,
+      });
+      final response = await http.get(
+        uri,
+        headers: {
+          'User-Agent': 'EventFlow/1.0 (event-planning-app)',
+          'Accept-Language': languageCode,
+        },
+      );
+      if (response.statusCode != 200) return [];
+
+      final list = json.decode(response.body) as List<dynamic>;
+      return list.map((raw) {
+        final item = raw as Map<String, dynamic>;
+        return GeocodingPlace(
+          displayName: (item['display_name'] as String? ?? '').trim(),
+          latitude: double.tryParse(item['lat']?.toString() ?? '') ?? 0,
+          longitude: double.tryParse(item['lon']?.toString() ?? '') ?? 0,
+        );
+      }).where((p) => p.displayName.isNotEmpty).toList();
+    } catch (_) {
+      return [];
+    }
+  }
 }

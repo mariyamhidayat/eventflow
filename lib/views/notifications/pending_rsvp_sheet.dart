@@ -197,7 +197,7 @@ class _PendingGuestCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: context.isDarkMode
-            ? const Color(0xFF1E1E1E)
+            ? const Color(0xFF2D1B4E)
             : const Color(0xFFF8FAFC),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
@@ -212,11 +212,11 @@ class _PendingGuestCard extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 22,
-                backgroundColor: const Color(0xFFE0F2FE),
+                backgroundColor: const Color(0xFFF3E8FF),
                 child: Text(
                   guest.initials,
                   style: const TextStyle(
-                    color: Color(0xFF0284C7),
+                    color: Color(0xFF9333EA),
                     fontWeight: FontWeight.bold,
                   ),
                 ),

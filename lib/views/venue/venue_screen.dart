@@ -6,12 +6,14 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../models/event_model.dart';
 import '../../models/venue_item_model.dart';
 import '../../services/firestore_service.dart';
+import '../../services/preferences_service.dart';
 import '../../navigation/nav_controller.dart';
 import 'add_venue_view.dart';
 import '../../widgets/location_display_text.dart';
 import 'package:eventflow/ utils/theme_utils.dart';
 import 'package:eventflow/ utils/app_translations.dart';
-import 'package:eventflow/ utils/currency_utils.dart';
+import 'package:eventflow/ utils/create_form_feedback.dart';
+import 'package:eventflow/ utils/event_selection_utils.dart';
 
 class VenueScreen extends StatefulWidget {
   const VenueScreen({super.key});
@@ -109,28 +111,45 @@ class _VenueScreenState extends State<VenueScreen> {
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
-  Future<void> _bookVenue(VenueItemModel venue) async {
-    await _firestoreService.confirmVenueItem(venue.id);
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('${venue.title} ${'booked successfully'.tr(context)}'),
-          backgroundColor: const Color(0xFF10B981),
-        ),
-      );
-    }
-  }
-
   void _showMissing(String message) {
     ScaffoldMessenger.of(
       context,
     ).showSnackBar(SnackBar(content: Text(message)));
   }
 
-  Future<void> _openAddVenue({VenueItemModel? venue}) async {
-    await Navigator.push(
+  Future<void> _openAddVenue({VenueItemModel? venue, String? eventId}) async {
+    var resolvedEventId = eventId ?? FirestoreService.cachedActiveEventId;
+    if (resolvedEventId == null || resolvedEventId.isEmpty) {
+      try {
+        resolvedEventId = await _firestoreService.requireActiveEventId();
+      } catch (_) {
+        resolvedEventId = null;
+      }
+    }
+
+    if (venue == null && resolvedEventId != null && resolvedEventId.isNotEmpty) {
+      final event = await _firestoreService.getEventById(resolvedEventId);
+      if (event != null) {
+        venue = _firestoreService.venueFallbackFromEvent(event);
+        final fromDb =
+            await _firestoreService.fetchVenueForEvent(resolvedEventId);
+        if (venue != null && fromDb != null) {
+          venue = fromDb.combineWith(venue);
+        } else if (fromDb != null) {
+          venue = fromDb;
+        }
+      }
+    }
+
+    if (!mounted) return;
+
+    await openCreateFormAndShowSuccess(
       context,
-      MaterialPageRoute(builder: (_) => AddVenueView(venue: venue)),
+      AddVenueView(
+        venue: venue,
+        eventId: resolvedEventId,
+        isEditMode: venue != null,
+      ),
     );
   }
 
@@ -149,13 +168,19 @@ class _VenueScreenState extends State<VenueScreen> {
       body: StreamBuilder<List<EventModel>>(
         stream: _firestoreService.getEventsStream(),
         builder: (context, eventSnapshot) {
-          final eventDate =
-              eventSnapshot.hasData && eventSnapshot.data!.isNotEmpty
-              ? eventSnapshot.data!.first.date
-              : 'TBD';
+          final events = eventSnapshot.data ?? [];
+          final prefs = PreferencesService.instance;
+          final activeEvent = resolveActiveEvent(events, prefs);
+          if (activeEvent != null) {
+            syncSelectedEventId(activeEvent, prefs);
+          }
+          final eventDate = activeEvent?.date ?? 'TBD';
+          final activeEventId = activeEvent?.id;
 
           return StreamBuilder<List<VenueItemModel>>(
-            stream: _firestoreService.getVenueItemsStream(),
+            stream: _firestoreService.getVenueItemsStream(
+              eventId: activeEventId,
+            ),
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return const Center(child: CircularProgressIndicator());
@@ -165,48 +190,49 @@ class _VenueScreenState extends State<VenueScreen> {
               }
 
               final venues = snapshot.data ?? [];
-              if (venues.isEmpty) {
-                return _buildEmptyState();
+              VenueItemModel? venue;
+              if (venues.isNotEmpty) {
+                _selectedVenueId ??= venues.first.id;
+                venue = venues.firstWhere(
+                  (v) => v.id == _selectedVenueId,
+                  orElse: () => venues.first,
+                );
+              } else if (activeEvent != null) {
+                final fallback =
+                    _firestoreService.venueFallbackFromEvent(activeEvent);
+                if (fallback != null) {
+                  venue = fallback;
+                  _selectedVenueId ??= fallback.id;
+                }
               }
 
-              _selectedVenueId ??= venues.first.id;
-              final venue = venues.firstWhere(
-                (v) => v.id == _selectedVenueId,
-                orElse: () => venues.first,
-              );
+              if (venue == null) {
+                return _buildEmptyState(eventId: activeEventId);
+              }
 
-              return Stack(
-                children: [
-                  CustomScrollView(
-                    physics: const BouncingScrollPhysics(),
-                    slivers: [
-                      _buildHeroSliver(venue, eventDate: eventDate),
-                      SliverToBoxAdapter(
-                        child: _buildContent(
-                          venue,
-                          venues,
-                          eventDate: eventDate,
-                        ),
-                      ),
-                      const SliverToBoxAdapter(child: SizedBox(height: 120)),
-                    ],
+              return CustomScrollView(
+                physics: const BouncingScrollPhysics(),
+                slivers: [
+                  _buildHeroSliver(venue, eventDate: eventDate),
+                  SliverToBoxAdapter(
+                    child: _buildContent(
+                      venue,
+                      venues.isNotEmpty ? venues : [venue],
+                      eventDate: eventDate,
+                      eventId: activeEventId,
+                    ),
                   ),
-                  _buildBottomBar(venue),
+                  const SliverToBoxAdapter(child: SizedBox(height: 100)),
                 ],
               );
             },
           );
         },
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => _openAddVenue(),
-        backgroundColor: const Color(0xFF4F46E5),
-        child: const Icon(Icons.add, color: Colors.white),
-      ),
     );
   }
 
-  Widget _buildEmptyState() {
+  Widget _buildEmptyState({String? eventId}) {
     return SafeArea(
       child: Column(
         children: [
@@ -217,7 +243,7 @@ class _VenueScreenState extends State<VenueScreen> {
             ),
           ),
           const Spacer(),
-          Icon(Icons.domain_outlined, size: 72, color: Color(0xFF4F46E5)),
+          Icon(Icons.domain_outlined, size: 72, color: Color(0xFF7C3AF5)),
           const SizedBox(height: 16),
           Text(
             'No venue items yet'.tr(context),
@@ -237,11 +263,11 @@ class _VenueScreenState extends State<VenueScreen> {
           ),
           const SizedBox(height: 24),
           ElevatedButton.icon(
-            onPressed: () => _openAddVenue(),
+            onPressed: () => _openAddVenue(eventId: eventId),
             icon: const Icon(Icons.add),
             label: Text('Add Venue'.tr(context)),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF4F46E5),
+              backgroundColor: const Color(0xFF7C3AF5),
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
             ),
@@ -257,7 +283,7 @@ class _VenueScreenState extends State<VenueScreen> {
       expandedHeight: 320,
       pinned: true,
       stretch: true,
-      backgroundColor: const Color(0xFF1E293B),
+      backgroundColor: const Color(0xFF4C1D95),
       leading: Padding(
         padding: const EdgeInsets.all(8),
         child: _circleIconButton(Icons.arrow_back, _goBack),
@@ -347,7 +373,7 @@ class _VenueScreenState extends State<VenueScreen> {
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [Color(0xFF334155), Color(0xFF1E293B)],
+          colors: [Color(0xFF5B21B6), Color(0xFF4C1D95)],
         ),
       ),
       child: const Center(
@@ -379,6 +405,7 @@ class _VenueScreenState extends State<VenueScreen> {
     VenueItemModel venue,
     List<VenueItemModel> venues, {
     required String eventDate,
+    String? eventId,
   }) {
     return Transform.translate(
       offset: const Offset(0, -20),
@@ -411,7 +438,7 @@ class _VenueScreenState extends State<VenueScreen> {
                           ),
                           decoration: BoxDecoration(
                             color: selected
-                                ? const Color(0xFF1E293B)
+                                ? const Color(0xFF4C1D95)
                                 : Colors.white,
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(color: const Color(0xFFE2E8F0)),
@@ -421,7 +448,7 @@ class _VenueScreenState extends State<VenueScreen> {
                             style: TextStyle(
                               color: selected
                                   ? Colors.white
-                                  : const Color(0xFF64748B),
+                                  : const Color(0xFF7C3AED),
                               fontWeight: FontWeight.w600,
                               fontSize: 13,
                             ),
@@ -440,7 +467,7 @@ class _VenueScreenState extends State<VenueScreen> {
                 style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w900,
-                  color: Color(0xFF0F172A),
+                  color: Color(0xFF3B0764),
                 ),
               ),
               const SizedBox(height: 16),
@@ -457,8 +484,8 @@ class _VenueScreenState extends State<VenueScreen> {
                   (venue.latitude != null && venue.longitude != null))
                 _infoCard(
                   icon: Icons.location_on_outlined,
-                  iconBg: const Color(0xFFEFF6FF),
-                  iconColor: const Color(0xFF3B82F6),
+                  iconBg: const Color(0xFFF3E8FF),
+                  iconColor: const Color(0xFF7C3AF5),
                   label: 'ADDRESS'.tr(context),
                   valueWidget: LocationDisplayText(
                     location: venue.location,
@@ -467,7 +494,7 @@ class _VenueScreenState extends State<VenueScreen> {
                     style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF0F172A),
+                      color: Color(0xFF3B0764),
                     ),
                     maxLines: 3,
                   ),
@@ -485,13 +512,13 @@ class _VenueScreenState extends State<VenueScreen> {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEFF6FF),
+                      color: const Color(0xFFF3E8FF),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
                       venue.displayCapacityTier,
                       style: const TextStyle(
-                        color: Color(0xFF3B82F6),
+                        color: Color(0xFF7C3AF5),
                         fontSize: 10,
                         fontWeight: FontWeight.w800,
                       ),
@@ -512,7 +539,7 @@ class _VenueScreenState extends State<VenueScreen> {
                 style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w900,
-                  color: Color(0xFF0F172A),
+                  color: Color(0xFF3B0764),
                 ),
               ),
               const SizedBox(height: 4),
@@ -524,36 +551,11 @@ class _VenueScreenState extends State<VenueScreen> {
               _buildMapSection(venue),
               const SizedBox(height: 12),
               _buildGoogleMapsCard(venue),
-              if (venue.isConfirmed)
-                Padding(
-                  padding: const EdgeInsets.only(top: 16),
-                  child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFECFDF5),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Row(
-                      children: [
-                        const Icon(
-                          Icons.check_circle,
-                          color: Color(0xFF10B981),
-                        ),
-                        const SizedBox(width: 10),
-                        Text(
-                          'Confirmed'.tr(context),
-                          style: const TextStyle(
-                            color: Color(0xFF10B981),
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
               IconButton(
-                onPressed: () => _openAddVenue(venue: venue),
+                onPressed: () => _openAddVenue(
+                  venue: venue,
+                  eventId: eventId,
+                ),
                 icon: const Icon(Icons.edit_outlined),
                 tooltip: 'Edit Venue'.tr(context),
               ),
@@ -571,8 +573,8 @@ class _VenueScreenState extends State<VenueScreen> {
         _actionButton(
           icon: Icons.phone,
           label: 'CALL'.tr(context),
-          bg: const Color(0xFFEFF6FF),
-          color: const Color(0xFF3B82F6),
+          bg: const Color(0xFFF3E8FF),
+          color: const Color(0xFF7C3AF5),
           onTap: () => _makeCall(venue.phone),
         ),
         _actionButton(
@@ -617,7 +619,7 @@ class _VenueScreenState extends State<VenueScreen> {
               fontSize: 11,
               fontWeight: FontWeight.w800,
               letterSpacing: 0.5,
-              color: Color(0xFF64748B),
+              color: Color(0xFF7C3AED),
             ),
           ),
         ],
@@ -642,7 +644,7 @@ class _VenueScreenState extends State<VenueScreen> {
         borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
+            color: Color(0xFF7C3AF5).withValues(alpha: 0.03),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -671,7 +673,7 @@ class _VenueScreenState extends State<VenueScreen> {
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.5,
-                    color: Color(0xFF94A3B8),
+                    color: Color(0xFFA78BFA),
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -681,7 +683,7 @@ class _VenueScreenState extends State<VenueScreen> {
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF0F172A),
+                        color: Color(0xFF3B0764),
                         height: 1.35,
                       ),
                     ),
@@ -721,7 +723,7 @@ class _VenueScreenState extends State<VenueScreen> {
                     height: 40,
                     child: const Icon(
                       Icons.location_pin,
-                      color: Color(0xFF3B82F6),
+                      color: Color(0xFF7C3AF5),
                       size: 40,
                     ),
                   ),
@@ -743,7 +745,7 @@ class _VenueScreenState extends State<VenueScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.map_outlined, size: 48, color: Color(0xFF94A3B8)),
+          const Icon(Icons.map_outlined, size: 48, color: Color(0xFFA78BFA)),
           const SizedBox(height: 8),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -753,13 +755,13 @@ class _VenueScreenState extends State<VenueScreen> {
                     latitude: venue.latitude,
                     longitude: venue.longitude,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: Color(0xFF64748B)),
+                    style: const TextStyle(color: Color(0xFF7C3AED)),
                     maxLines: 3,
                   )
                 : Text(
                     'Add address to see map'.tr(context),
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: Color(0xFF64748B)),
+                    style: const TextStyle(color: Color(0xFF7C3AED)),
                   ),
           ),
         ],
@@ -777,7 +779,7 @@ class _VenueScreenState extends State<VenueScreen> {
           borderRadius: BorderRadius.circular(18),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.04),
+              color: Color(0xFF7C3AF5).withValues(alpha: 0.04),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
@@ -789,7 +791,7 @@ class _VenueScreenState extends State<VenueScreen> {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: const Color(0xFFEFF6FF),
+                color: const Color(0xFFF3E8FF),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: const Icon(Icons.map, color: Color(0xFF4285F4), size: 24),
@@ -804,7 +806,7 @@ class _VenueScreenState extends State<VenueScreen> {
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 15,
-                      color: Color(0xFF0F172A),
+                      color: Color(0xFF3B0764),
                     ),
                   ),
                   Text(
@@ -828,101 +830,6 @@ class _VenueScreenState extends State<VenueScreen> {
     );
   }
 
-  Widget _buildBottomBar(VenueItemModel venue) {
-    return Positioned(
-      left: 0,
-      right: 0,
-      bottom: 0,
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.08),
-              blurRadius: 20,
-              offset: const Offset(0, -4),
-            ),
-          ],
-        ),
-        child: SafeArea(
-          top: false,
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      'TOTAL PRICE'.tr(context),
-                      style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.5,
-                        color: Color(0xFF94A3B8),
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      venue.price > 0
-                          ? '${formatMoney(context, venue.price)} / ${'event'.tr(context)}'
-                          : '—',
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w900,
-                        color: Color(0xFF0F172A),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                flex: 2,
-                child: GestureDetector(
-                  onTap: venue.isConfirmed ? null : () => _bookVenue(venue),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    decoration: BoxDecoration(
-                      color: venue.isConfirmed
-                          ? const Color(0xFF4F46E5)
-                          : const Color(0xFF4F46E5),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          venue.isConfirmed
-                              ? 'Booked'.tr(context)
-                              : 'Book Venue'.tr(context),
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
-                          ),
-                        ),
-                        if (!venue.isConfirmed) ...[
-                          const SizedBox(width: 8),
-                          const Icon(
-                            Icons.arrow_forward,
-                            color: Colors.white,
-                            size: 18,
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _circleIconButton(IconData icon, VoidCallback onTap) {
     return GestureDetector(
       onTap: onTap,
@@ -934,12 +841,12 @@ class _VenueScreenState extends State<VenueScreen> {
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.12),
+              color: Color(0xFF7C3AF5).withValues(alpha: 0.12),
               blurRadius: 8,
             ),
           ],
         ),
-        child: Icon(icon, color: const Color(0xFF0F172A), size: 20),
+        child: Icon(icon, color: const Color(0xFF3B0764), size: 20),
       ),
     );
   }
